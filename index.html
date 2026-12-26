@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سيرتي — اعمل سيرتك الذاتية عربي أو إنجليزي</title>
+<meta name="description" content="ابنِ سيرتك الذاتية بالعربي أو الإنجليزي، عاينها قبل ما تدفع، وحمّلها PDF وWord بـ100 جنيه. تعديلات 7 أيام بعد الدفع.">
+<style>
+:root{
+  --ink:#1c2420; --muted:#5c665f; --paper:#f6f3ec; --card:#fffdf8;
+  --green:#175c3a; --green-dark:#0f4229; --sand:#e9e1cf; --line:#ddd5c2;
+  --accent:#b4552d; --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
+a{color:var(--green)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
+.logo{font-size:26px;font-weight:800;color:var(--green-dark);text-decoration:none}
+.logo span{color:var(--accent)}
+nav.main{display:flex;gap:18px;font-size:15px}
+nav.main a{color:var(--ink);text-decoration:none}
+nav.main a:hover{color:var(--green)}
+.btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:8px;
+  padding:12px 26px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
+.btn:hover{background:var(--green-dark)}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.small{padding:8px 16px;font-size:15px}
+.btn:disabled{background:#9db3a6;cursor:not-allowed}
+.hero{padding:44px 0 30px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:start}
+.hero h1{font-size:38px;line-height:1.35;margin:6px 0 12px;color:var(--green-dark)}
+.hero p.lead{font-size:18px;color:#39423c;margin:0 0 18px}
+.price-line{font-size:19px;margin:14px 0 20px}
+.price-line b{font-size:30px;color:var(--accent)}
+.hero ul.ticks{list-style:none;padding:0;margin:0 0 22px}
+.hero ul.ticks li{padding-inline-start:26px;position:relative;margin-bottom:6px}
+.hero ul.ticks li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--green);font-weight:800}
+.mini-note{font-size:14px;color:var(--muted)}
+section.block{padding:34px 0}
+section.block h2{font-size:27px;color:var(--green-dark);margin:0 0 8px}
+section.block p.sub{color:var(--muted);margin:0 0 22px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);background:var(--card)}
+.step{padding:20px;border-inline-end:1px solid var(--line)}
+.step:last-child{border-inline-end:0}
+.step .n{font-size:15px;font-weight:800;color:var(--accent)}
+.step h3{margin:4px 0 6px;font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.tpl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tpl-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.tpl-card h3{margin:10px 0 4px;font-size:18px}
+.tpl-card p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.tpl-thumb{height:190px;border:1px solid var(--line);background:#fff;padding:14px;overflow:hidden;font-size:9px;line-height:1.5;color:#333}
+.tpl-thumb .bar{height:7px;background:#d8d2c2;margin:5px 0}
+.tpl-thumb .bar.short{width:45%}
+.tpl-thumb .bar.mid{width:70%}
+.tpl-thumb .name{font-size:15px;font-weight:800;color:var(--green-dark)}
+.tpl-thumb.center{text-align:center}
+.tpl-thumb .side{float:inline-start;width:34%;background:var(--green);color:#fff;height:100%;padding:10px;margin:-14px 0 -14px -14px}
+.tpl-thumb .side .bar{background:#3d7a58}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:10px}
+details.faq summary{font-weight:700;cursor:pointer;font-size:17px}
+details.faq p{margin:8px 0 2px;color:#39423c}
+footer.site{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:15px;background:var(--card)}
+
+/* ---------- builder ---------- */
+#builder{padding:30px 0 50px}
+.builder-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.builder-head h2{margin:0;font-size:27px;color:var(--green-dark)}
+.seg{display:inline-flex;border:1.5px solid var(--green);border-radius:8px;overflow:hidden}
+.seg button{background:#fff;color:var(--green);border:0;padding:8px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--green);color:#fff}
+.builder-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.panel h3{margin:0 0 14px;font-size:19px;color:var(--green-dark)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:14.5px;font-weight:700;margin-bottom:4px}
+.field input,.field textarea,.field select{width:100%;padding:10px 12px;border:1px solid #c9c0a8;border-radius:7px;
+  font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.field textarea{resize:vertical;min-height:64px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.form-col,.preview-col,.field{min-width:0}
+.field input,.field textarea,.field select{min-width:0}
+input[dir="ltr"]{text-align:left;unicode-bidi:isolate}
+fieldset.item{border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 14px;background:#fff}
+fieldset.item legend{font-weight:800;color:var(--green);padding:0 6px}
+.remove-item{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;padding:0}
+.add-item{width:100%;padding:10px;border:1.5px dashed var(--green);background:#fff;color:var(--green);
+  border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px;margin-bottom:18px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.phrase-box{background:#f1ebdb;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:18px}
+.phrase-box p{margin:0 0 10px;font-size:14.5px;color:#4a4232}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#fff;border:1px solid #c9c0a8;border-radius:20px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit;text-align:start}
+.chip:hover{border-color:var(--green);color:var(--green-dark)}
+.saved-note{font-size:13.5px;color:var(--muted);margin-top:6px}
+
+/* preview sheet */
+.preview-col{position:sticky;top:14px;min-width:0}
+.sheet-viewport{overflow:hidden;width:100%}
+.sheet-scale{width:794px;direction:ltr;transform-origin:top left}
+#cvSheet{position:relative;background:#fff;width:794px;min-height:1123px;padding:52px 56px;
+  box-shadow:0 2px 14px rgba(30,35,30,.14);color:#222;font-size:15px;line-height:1.65;overflow:hidden}
+#cvSheet[dir="ltr"]{font-family:Arial,Helvetica,sans-serif}
+#cvSheet[dir="rtl"]{font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+.watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5}
+.watermark span{font-size:120px;font-weight:800;color:rgba(180,85,45,.13);transform:rotate(-32deg);white-space:nowrap}
+.cv-head{margin-bottom:18px}
+.cv-name{font-size:32px;font-weight:800;line-height:1.25;color:#14301f}
+.cv-title{font-size:18px;color:var(--green);font-weight:700;margin-top:2px}
+.cv-contact{font-size:13.5px;color:#555;margin-top:8px}
+.cv-contact span{margin-inline-end:14px;white-space:nowrap}
+.cv-contact span[dir="ltr"]{unicode-bidi:isolate;display:inline-block}
+.cv-photo{width:104px;height:124px;object-fit:cover;border:1px solid #ccc;float:inline-end;margin-inline-start:16px}
+.cv-sec{margin-top:20px}
+.cv-sec h4{font-size:16.5px;margin:0 0 8px;color:#14301f;border-bottom:2px solid var(--green);padding-bottom:4px}
+.cv-job{margin-bottom:14px}
+.cv-job .jt{font-weight:800;font-size:15.5px}
+.cv-job .jm{color:#555;font-size:13.5px}
+.cv-job ul{margin:5px 0 0;padding-inline-start:20px}
+.cv-job li{margin-bottom:2px}
+.cv-tags{display:flex;flex-wrap:wrap;gap:7px}
+.cv-tags span{background:#eef3ee;border:1px solid #cfdccf;border-radius:16px;padding:3px 13px;font-size:13.5px}
+.cv-plain{white-space:pre-line}
+#cvSheet.tpl-classic{font-family:Georgia,"Times New Roman",serif}
+#cvSheet.tpl-classic[dir="rtl"]{font-family:"Traditional Arabic",Tahoma,serif}
+#cvSheet.tpl-classic .cv-sec h4{border-bottom:1px solid #999;letter-spacing:.4px}
+#cvSheet.tpl-classic .cv-tags span{background:none;border:0;padding:2px 6px}
+#cvSheet.tpl-ats .cv-name{font-size:26px;color:#111}
+#cvSheet.tpl-ats .cv-title{color:#333}
+#cvSheet.tpl-ats .cv-sec h4{border-bottom:1px solid #111;color:#111;text-transform:uppercase;font-size:14.5px}
+#cvSheet.tpl-ats .cv-tags span{background:none;border:0;padding:2px 4px}
+#cvSheet.tpl-color .cv-name{color:var(--green)}
+#cvSheet.tpl-color .cv-title{color:var(--accent)}
+#cvSheet.tpl-color .cv-sec h4{background:#eef3ee;border-bottom:0;padding:5px 10px;border-inline-start:4px solid var(--green)}
+#cvSheet.tpl-color .cv-head{border-bottom:3px solid var(--green);padding-bottom:14px}
+.readiness{background:#f1ebdb;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:18px}
+.readiness h4{margin:0 0 8px;font-size:16px;color:var(--green-dark)}
+.readiness ul{list-style:none;margin:0;padding:0;font-size:14.5px}
+.readiness li{padding-inline-start:26px;position:relative;color:var(--muted);margin-bottom:3px}
+.readiness li::before{content:"○";position:absolute;inset-inline-start:2px}
+.readiness li.done{color:var(--ink)}
+.readiness li.done::before{content:"✓";color:var(--green);font-weight:800}
+
+/* payment */
+.pay-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.pay-num{font-size:30px;font-weight:800;letter-spacing:1px;direction:ltr;text-align:end;color:var(--green-dark)}
+.order-code{font-weight:800;color:var(--accent);direction:ltr;display:inline-block}
+ol.pay-steps{padding-inline-start:22px;margin:0 0 14px}
+ol.pay-steps li{margin-bottom:8px}
+.msg{font-size:15px;margin-top:10px;min-height:24px}
+.msg.ok{color:var(--green);font-weight:700}
+.msg.err{color:var(--accent);font-weight:700}
+.downloads{display:none;gap:12px;flex-wrap:wrap;margin-top:14px}
+.downloads.show{display:flex}
+.mobile-tabs{display:none}
+
+@media (max-width:900px){
+  .hero-grid,.builder-grid,.pay-grid{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .step{border-bottom:1px solid var(--line)}
+  .tpl-grid{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
+  nav.main{display:none}
+  .preview-col{position:static}
+  .mobile-tabs{display:flex;position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0}
+  .mobile-tabs .seg{width:100%}
+  .mobile-tabs .seg button{flex:1;padding:11px}
+  body[data-mtab="form"] .preview-col{display:none}
+  body[data-mtab="preview"] .form-col{display:none}
+}
+@media print{
+  body{background:#fff}
+  header.top,.hero,section.block,footer.site,.builder-head,.form-col,.mobile-tabs,
+  #payment,.no-print{display:none !important}
+  #builder{padding:0}
+  .builder-grid{display:block}
+  .preview-col{position:static}
+  .sheet-viewport{overflow:visible}
+  .sheet-scale{transform:none !important;height:auto !important;width:auto}
+  #cvSheet{box-shadow:none;width:auto;min-height:auto;padding:36px 40px}
+  .watermark{display:none}
+  @page{size:A4;margin:0}
+}
+</style>
+</head>
+<body data-mtab="form">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top">سيرتي<span>.</span></a>
+    <nav class="main">
+      <a href="#how">إزاي بيشتغل</a>
+      <a href="#templates">القوالب</a>
+      <a href="#builder">ابدأ سيرتك</a>
+      <a href="#faq">أسئلة شائعة</a>
+    </nav>
+    <a class="btn small" href="#builder">اعمل سيرتي</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>سيرتك الذاتية جاهزة بالعربي أو الإنجليزي، من غير ما تصارع ملف Word</h1>
+      <p class="lead">اكتب بياناتك خطوة خطوة، شوف الشكل النهائي وانت بتكتب، وبعد الدفع حمّلها PDF وWord جاهزين للإرسال على طول.</p>
+      <ul class="ticks">
+        <li>عربي وإنجليزي مظبوطين في الاتجاه والتنسيق، لشغل مصر والخليج</li>
+        <li>جمل جاهزة تساعدك تكتب مهام شغلك بدل الخانة الفاضية</li>
+        <li>متوافق مع أنظمة الفرز (ATS): عمود واحد وعناوين قياسية ونص حقيقي</li>
+        <li>معاينة كاملة قبل الدفع، وبياناتك بتفضل على جهازك</li>
+        <li>تعديلات لمدة 7 أيام بعد الدفع لو احتجت تغيّر حاجة</li>
+      </ul>
+      <p class="price-line">السعر ثابت: <b>100 جنيه</b> مرة واحدة، من غير اشتراك</p>
+      <a class="btn" href="#builder">ابدأ دلوقتي وعاين مجانًا</a>
+      <p class="mini-note">الدفع بـ InstaPay بعد ما تعاين وتقتنع بالشكل.</p>
+    </div>
+    <div aria-hidden="true">
+      <div class="tpl-thumb" style="height:430px;font-size:11px;padding:26px">
+        <div class="name" style="font-size:24px">أحمد محمود حسن</div>
+        <div style="color:#175c3a;font-weight:700;font-size:14px">محاسب مالي</div>
+        <div style="color:#666;margin:6px 0 14px">القاهرة &nbsp;·&nbsp; 0100 000 0000 &nbsp;·&nbsp; ahmed@mail.com</div>
+        <b style="color:#14301f">الملخص المهني</b>
+        <div class="bar"></div><div class="bar mid"></div>
+        <b style="color:#14301f;display:block;margin-top:14px">الخبرة العملية</b>
+        <div style="font-weight:700;margin-top:4px">محاسب — شركة النيل للتجارة</div>
+        <div class="bar"></div><div class="bar"></div><div class="bar short"></div>
+        <div style="font-weight:700;margin-top:10px">مساعد محاسب — مكتب الأمل</div>
+        <div class="bar"></div><div class="bar mid"></div>
+        <b style="color:#14301f;display:block;margin-top:14px">التعليم</b>
+        <div class="bar mid"></div>
+        <b style="color:#14301f;display:block;margin-top:14px">المهارات</b>
+        <div class="bar"></div><div class="bar short"></div>
+      </div>
+      <p class="mini-note" style="text-align:center">شكل تقريبي من قالب «الواضح» — جرّب بنفسك تحت ببياناتك.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <h2>إزاي بيشتغل</h2>
+    <p class="sub">أربع خطوات، وكلها من الموبايل عادي.</p>
+    <div class="steps">
+      <div class="step"><div class="n">الخطوة 1</div><h3>اختار اللغة والقالب</h3><p>عربي أو إنجليزي، وثلاثة قوالب تناسب أغلب الوظائف.</p></div>
+      <div class="step"><div class="n">الخطوة 2</div><h3>اكتب بياناتك</h3><p>خبرة وتعليم ومهارات، مع جمل جاهزة لصياغة المهام.</p></div>
+      <div class="step"><div class="n">الخطوة 3</div><h3>عاين وادفع</h3><p>شوف النتيجة كاملة الأول، وبعدين ادفع 100 جنيه InstaPay.</p></div>
+      <div class="step"><div class="n">الخطوة 4</div><h3>حمّل وابعت</h3><p>PDF وWord جاهزين، وتعديلاتك مفتوحة 7 أيام.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="templates">
+  <div class="wrap">
+    <h2>ثلاثة قوالب، من غير حيرة</h2>
+    <p class="sub">كل القوالب عمود واحد ومتوافقة مع أنظمة الفرز (ATS)، والاختلاف بينها في الشكل واللون بس. اضغط على أي قالب وهيتطبق في البنّاء تحت.</p>
+    <div class="tpl-grid">
+      <div class="tpl-card">
+        <div class="tpl-thumb"><div class="name">أحمد محمود</div><div class="bar short"></div><div class="bar"></div><div class="bar"></div><div class="bar mid"></div><div class="bar"></div><div class="bar short"></div></div>
+        <h3>الواضح</h3><p>ترتيب مباشر وعناوين واضحة. ينفع أغلب الوظائف في مصر والخليج.</p>
+        <button class="btn ghost small" data-pick-tpl="clear">استخدم القالب ده</button>
+      </div>
+      <div class="tpl-card">
+        <div class="tpl-thumb"><div class="name">Ahmed Mahmoud</div><div class="bar short"></div><div class="bar"></div><div class="bar"></div><div class="bar mid"></div><div class="bar"></div><div class="bar short" style="margin-inline:auto"></div></div>
+        <h3>الرسمي</h3><p>شكل كلاسيكي هادي، مناسب للجهات الرسمية والوظائف الإدارية الكبيرة.</p>
+        <button class="btn ghost small" data-pick-tpl="classic">استخدم القالب ده</button>
+      </div>
+      <div class="tpl-card">
+        <div class="tpl-thumb"><div class="name" style="color:#175c3a">أحمد محمود</div><div style="color:#b4552d;font-weight:700">محاسب مالي</div><div style="border-bottom:3px solid #175c3a;margin:8px 0"></div><div class="bar"></div><div class="bar"></div><div style="background:#eef3ee;padding:3px 8px;font-weight:700;margin:8px 0 4px">الخبرة العملية</div><div class="bar"></div><div class="bar mid"></div></div>
+        <h3>الملوّن</h3><p>نفس البنية الآمنة لأنظمة الفرز، بلون أخضر واضح في العناوين. شكله مميز من غير ما يكسر القراءة الآلية.</p>
+        <button class="btn ghost small" data-pick-tpl="color">استخدم القالب ده</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="builder">
+  <div class="wrap">
+    <div class="builder-head">
+      <h2>بنّاء السيرة الذاتية</h2>
+      <div class="seg" role="group" aria-label="لغة السيرة">
+        <button type="button" id="langAr">عربي</button>
+        <button type="button" id="langEn">English</button>
+      </div>
+    </div>
+    <div class="mobile-tabs">
+      <div class="seg">
+        <button type="button" id="mtabForm" class="on">البيانات</button>
+        <button type="button" id="mtabPreview">المعاينة</button>
+      </div>
+    </div>
+    <div class="builder-grid">
+      <div class="form-col">
+        <div class="panel">
+          <h3>بياناتك</h3>
+          <div class="toolbar">
+            <button type="button" class="btn ghost small" id="fillSample">جرّب ببيانات مثال</button>
+            <button type="button" class="btn ghost small" id="clearAll">امسح وابدأ من جديد</button>
+          </div>
+          <div class="readiness" id="readiness">
+            <h4>قائمة الجاهزية</h4>
+            <ul id="readinessList"></ul>
+            <p class="mini-note" style="margin:8px 0 0">دي قائمة مراجعة بس، مش تقييم ولا وعد بقبول في أي نظام فرز.</p>
+          </div>
+          <div class="field">
+            <label for="fTemplate">القالب</label>
+            <select id="fTemplate">
+              <option value="clear">الواضح</option>
+              <option value="classic">الرسمي</option>
+              <option value="color">الملوّن</option>
+            </select>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="fName">الاسم الكامل</label><input id="fName" autocomplete="name"></div>
+            <div class="field"><label for="fTitle">المسمى الوظيفي</label><input id="fTitle" placeholder="مثال: محاسب مالي"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="fPhone">رقم الموبايل</label><input id="fPhone" dir="ltr" inputmode="tel" autocomplete="tel"></div>
+            <div class="field"><label for="fEmail">الإيميل</label><input id="fEmail" dir="ltr" inputmode="email" autocomplete="email"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="fCity">المدينة والدولة</label><input id="fCity" placeholder="مثال: بورسعيد، مصر"></div>
+            <div class="field"><label for="fLink">رابط LinkedIn أو أعمالك (اختياري)</label><input id="fLink" dir="ltr" inputmode="url"></div>
+          </div>
+          <div class="field">
+            <label for="fPhoto">صورة شخصية (اختيارية، بتفضل على جهازك)</label>
+            <input id="fPhoto" type="file" accept="image/*">
+            <p class="mini-note">الصورة مش حاملة لأي معلومة أساسية. والنسخة الإنجليزية من غير صورة أنسب لأنظمة الفرز (ATS).</p>
+          </div>
+          <div class="field">
+            <label for="fSummary">ملخص مهني قصير</label>
+            <textarea id="fSummary" placeholder="سطرين أو ثلاثة: خبرتك كام سنة، وبتتميز بإيه؟"></textarea>
+          </div>
+
+          <h3 style="margin-top:24px">الخبرة العملية</h3>
+          <div class="phrase-box">
+            <p><b>مش عارف تصيغ مهام شغلك؟</b> اختار نوع الشغل واضغط على أي جملة وهتتضاف لخانة المهام اللي واقف عليها.</p>
+            <select id="phraseCat" aria-label="نوع الشغل"></select>
+            <div class="chips" id="phraseChips"></div>
+          </div>
+          <div id="expList"></div>
+          <button type="button" class="add-item" id="addExp">+ أضف خبرة تانية</button>
+
+          <h3>التعليم</h3>
+          <div id="eduList"></div>
+          <button type="button" class="add-item" id="addEdu">+ أضف تعليم تاني</button>
+
+          <div class="field">
+            <label for="fSkills">المهارات (كل مهارة في سطر أو بينها فاصلة)</label>
+            <textarea id="fSkills" placeholder="Excel&#10;إعداد التقارير&#10;خدمة العملاء"></textarea>
+          </div>
+          <div class="field">
+            <label for="fLangs">اللغات</label>
+            <textarea id="fLangs" style="min-height:44px" placeholder="العربية: لغة أم&#10;الإنجليزية: جيد"></textarea>
+          </div>
+          <div class="field">
+            <label for="fExtra">كورسات أو مشاريع (اختياري، كل واحدة في سطر)</label>
+            <textarea id="fExtra"></textarea>
+          </div>
+          <p class="saved-note">بياناتك بتتحفظ تلقائيًا على جهازك بس، ومش بتتبعت لأي مكان.</p>
+          <a class="btn" href="#payment" style="margin-top:10px">خلصت؟ روح لخطوة الدفع والتحميل</a>
+        </div>
+      </div>
+      <div class="preview-col">
+        <div class="sheet-viewport" id="sheetViewport">
+          <div class="sheet-scale" id="sheetScale">
+            <div id="cvSheet" dir="rtl"></div>
+          </div>
+        </div>
+        <p class="mini-note no-print" style="margin-top:10px">المعاينة بحجم A4 وبتتحدث وانت بتكتب. علامة «معاينة» بتتشال بعد التفعيل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="payment">
+  <div class="wrap">
+    <h2>الدفع والتحميل — 100 جنيه</h2>
+    <p class="sub">ادفع مرة واحدة، وحمّل PDF وWord، وتعديلاتك مفتوحة 7 أيام من الدفع.</p>
+    <div class="pay-grid">
+      <div class="panel">
+        <h3>خطوات الدفع</h3>
+        <ol class="pay-steps">
+          <li>حوّل <b>100 جنيه</b> بـ InstaPay على الرقم ده:
+            <div class="pay-num" id="payNumber">01069160401</div>
+            <button type="button" class="btn ghost small" id="copyNumber">انسخ الرقم</button>
+            <span class="msg" id="copyMsg"></span>
+          </li>
+          <li>ابعت صورة التحويل على واتساب مع كود طلبك: <span class="order-code" id="orderCode"></span><br>
+            <a class="btn small" id="waLink" href="#" target="_blank" rel="noopener" style="margin-top:8px">ابعت إثبات الدفع واتساب</a>
+          </li>
+          <li>هيوصلك كود تفعيل. اكتبه في الخانة اللي جنبك، والعلامة المائية هتتشال وأزرار التحميل هتظهر.</li>
+        </ol>
+        <p class="mini-note">لو احتجت تعديل بعد الدفع خلال 7 أيام، ارجع لنفس الجهاز وعدّل بياناتك وحمّل من جديد، أو كلّمنا واتساب.</p>
+      </div>
+      <div class="panel">
+        <h3>كود التفعيل</h3>
+        <div class="field">
+          <label for="fCode">الكود اللي وصلك بعد الدفع</label>
+          <input id="fCode" dir="ltr" style="text-align:left" placeholder="SRT-XXXXX" autocomplete="off">
+        </div>
+        <button type="button" class="btn" id="activateBtn">فعّل وحمّل</button>
+        <p class="msg" id="activateMsg"></p>
+        <div class="downloads" id="downloads">
+          <button type="button" class="btn" id="dlPdf">تحميل PDF</button>
+          <button type="button" class="btn ghost" id="dlWord">تحميل Word</button>
+        </div>
+        <p class="mini-note" id="pdfHint" style="display:none">في نافذة الطباعة اختار «حفظ بتنسيق PDF» أو Save as PDF، وتأكد إن المقاس A4.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="wrap">
+    <h2>أسئلة شائعة</h2>
+    <p class="sub">اللي بييجي في بال أغلب الناس قبل ما تدفع.</p>
+    <details class="faq"><summary>أقدر أشوف الشكل قبل ما أدفع؟</summary>
+      <p>أيوه. المعاينة كاملة ببياناتك الحقيقية، وعليها علامة «معاينة» بس. الدفع بيفتح التحميل النضيف من غير العلامة.</p></details>
+    <details class="faq"><summary>هدفع إزاي؟</summary>
+      <p>حوّل 100 جنيه بـ InstaPay على 01069160401، وابعت صورة التحويل واتساب مع كود طلبك، وهيوصلك كود التفعيل.</p></details>
+    <details class="faq"><summary>إيه اللي هستلمه؟</summary>
+      <p>ملف PDF جاهز للإرسال، وملف Word تقدر تعدّل عليه بعدين. والتعديلات من الموقع نفسه مفتوحة 7 أيام من الدفع.</p></details>
+    <details class="faq"><summary>بياناتي بتروح فين؟</summary>
+      <p>بتفضل على جهازك. الموقع بيحفظها في متصفحك عشان ما تضيعش لو الصفحة قفلت، ومفيش حساب ولا تسجيل.</p></details>
+    <details class="faq"><summary>يعني إيه متوافق مع أنظمة الفرز (ATS)؟</summary>
+      <p>يعني بنية السيرة سهلة القراءة آليًا: عمود واحد، عناوين أقسام قياسية، بيانات تواصل كنص عادي، ومهارات مكتوبة كلمات. ده بيساعد النظام يقرأ سيرتك صح، لكنه مش وعد بقبول أو تجاوز أي نظام، لأن القرار في الآخر لجهة التوظيف.</p></details>
+    <details class="faq"><summary>ينفع عربي وإنجليزي؟</summary>
+      <p>أيوه، اختار لغة السيرة من زرار اللغة فوق البنّاء، والاتجاه والعناوين بيتظبطوا لوحدهم. اكتب المحتوى بلغة السيرة اللي اخترتها.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">سيرتي — سيرة ذاتية عربي وإنجليزي بـ100 جنيه. الدفع InstaPay على <span dir="ltr">01069160401</span>، والتعديلات 7 أيام بعد الدفع.</div>
+</footer>
+<script>
+"use strict";
+var ACTIVATION_CODE = "SRT-7K4M9";
+var PAY_NUMBER = "01069160401";
+var WA_NUMBER = "201069160401";
+var LS_KEY = "sirty-v1";
+
+var LABELS = {
+  ar: {summary:"الملخص المهني", experience:"الخبرة العملية", education:"التعليم",
+       skills:"المهارات", languages:"اللغات", extra:"كورسات ومشاريع", present:"حتى الآن",
+       yourName:"اسمك هنا", yourTitle:"المسمى الوظيفي", watermark:"معاينة",
+       exp:"خبرة", edu:"تعليم", remove:"احذف",
+       jobTitle:"المسمى الوظيفي", company:"الشركة أو جهة العمل", from:"من", to:"إلى",
+       duties:"المهام والإنجازات (كل واحدة في سطر)",
+       degree:"المؤهل", school:"الجامعة أو المدرسة", year:"سنة التخرج", note:"ملحوظة (اختياري)"},
+  en: {summary:"Professional Summary", experience:"Work Experience", education:"Education",
+       skills:"Skills", languages:"Languages", extra:"Courses & Projects", present:"Present",
+       yourName:"Your Name", yourTitle:"Job Title", watermark:"Preview",
+       exp:"Experience", edu:"Education", remove:"Remove",
+       jobTitle:"Job title", company:"Company", from:"From", to:"To",
+       duties:"Duties & achievements (one per line)",
+       degree:"Degree", school:"University / School", year:"Graduation year", note:"Note (optional)"}
+};
+
+var PHRASES = {
+  "مبيعات وتسويق": {
+    ar:["تحقيق مستهدفات المبيعات الشهرية ومتابعة العملاء حتى إتمام البيع",
+        "بناء علاقات طويلة المدى مع العملاء وزيادة نسبة إعادة الشراء",
+        "إعداد عروض الأسعار ومتابعة المنافسين في السوق",
+        "إدارة صفحات التواصل الاجتماعي وزيادة تفاعل المتابعين"],
+    en:["Met monthly sales targets and followed up with customers until closing",
+        "Built long-term customer relationships and increased repeat purchases",
+        "Prepared price quotations and monitored market competitors",
+        "Managed social media pages and grew audience engagement"]},
+  "محاسبة ومالية": {
+    ar:["إعداد القيود اليومية ومراجعة حسابات العملاء والموردين",
+        "إعداد تقارير مالية شهرية ومتابعة التدفقات النقدية",
+        "مطابقة كشوف الحسابات البنكية وتسوية الفروقات",
+        "إعداد إقرارات ضريبة القيمة المضافة في مواعيدها"],
+    en:["Prepared journal entries and reviewed customer and supplier accounts",
+        "Produced monthly financial reports and tracked cash flow",
+        "Reconciled bank statements and resolved discrepancies",
+        "Filed VAT returns accurately and on schedule"]},
+  "خدمة عملاء": {
+    ar:["الرد على استفسارات العملاء هاتفيًا وعبر الرسائل وحل مشكلاتهم",
+        "تسجيل طلبات العملاء ومتابعتها حتى الإغلاق",
+        "الحفاظ على رضا العملاء وتقليل زمن الرد على الشكاوى"],
+    en:["Answered customer inquiries by phone and chat and resolved their issues",
+        "Logged customer requests and followed up until closure",
+        "Maintained customer satisfaction and reduced complaint response time"]},
+  "تقنية وبرمجة": {
+    ar:["تطوير تطبيقات ويب وصيانتها وإصلاح الأخطاء",
+        "بناء واجهات برمجية وربط الأنظمة ببعضها",
+        "أتمتة مهام متكررة وتقليل وقت تنفيذها",
+        "كتابة استعلامات قواعد بيانات وإعداد تقارير منها"],
+    en:["Developed and maintained web applications and fixed bugs",
+        "Built APIs and integrated systems with each other",
+        "Automated repetitive tasks and reduced execution time",
+        "Wrote database queries and built reports from them"]},
+  "إداري وسكرتارية": {
+    ar:["تنظيم الملفات والمستندات وأرشفتها إلكترونيًا",
+        "تنسيق الاجتماعات وجداول المواعيد وإعداد المحاضر",
+        "إعداد الخطابات والتقارير الإدارية ومتابعة المراسلات"],
+    en:["Organized and archived files and documents electronically",
+        "Coordinated meetings and schedules and prepared minutes",
+        "Drafted administrative letters and reports and tracked correspondence"]},
+  "تشغيل وهندسة": {
+    ar:["متابعة خطوط الإنتاج والتأكد من مطابقة الجودة للمواصفات",
+        "تنفيذ خطط الصيانة الوقائية وتقليل أوقات التوقف",
+        "الإشراف على فريق العمل وتوزيع المهام اليومية"],
+    en:["Monitored production lines and ensured quality met specifications",
+        "Executed preventive maintenance plans and reduced downtime",
+        "Supervised the team and assigned daily tasks"]}
+};
+
+var SAMPLES = {
+  ar:{name:"أحمد محمود حسن",title:"محاسب مالي",phone:"0100 123 4567",email:"ahmed.hassan@mail.com",
+      city:"القاهرة، مصر",link:"",
+      summary:"محاسب بخبرة 5 سنوات في شركات التجارة والتوزيع، متخصص في حسابات العملاء والموردين وإعداد التقارير الشهرية. أجيد Excel وأنظمة ERP وأبحث عن فرصة في شركة متنامية.",
+      exp:[{title:"محاسب مالي",company:"شركة النيل للتجارة والتوزيع",from:"01/2022",to:"",
+            duties:"إعداد القيود اليومية ومراجعة حسابات العملاء والموردين\nإعداد تقارير مالية شهرية ومتابعة التدفقات النقدية\nمطابقة كشوف الحسابات البنكية وتسوية الفروقات"},
+           {title:"مساعد محاسب",company:"مكتب الأمل للمحاسبة",from:"03/2020",to:"12/2021",
+            duties:"تسجيل الفواتير ومتابعة التحصيل من العملاء\nإعداد إقرارات ضريبة القيمة المضافة في مواعيدها"}],
+      edu:[{degree:"بكالوريوس تجارة — قسم محاسبة",school:"جامعة عين شمس",year:"2019",note:"تقدير جيد جدًا"}],
+      skills:"Excel متقدم\nأنظمة ERP\nإعداد التقارير المالية\nضريبة القيمة المضافة",
+      langs:"العربية: لغة أم\nالإنجليزية: جيد",
+      extra:"دورة المحاسبة المالية المتقدمة — 2023"},
+  en:{name:"Ahmed Mahmoud Hassan",title:"Financial Accountant",phone:"+20 100 123 4567",email:"ahmed.hassan@mail.com",
+      city:"Cairo, Egypt",link:"",
+      summary:"Accountant with 5 years of experience in trading and distribution companies, specialized in customer and supplier accounts and monthly reporting. Proficient in Excel and ERP systems, seeking a role in a growing company.",
+      exp:[{title:"Financial Accountant",company:"Nile Trading & Distribution",from:"01/2022",to:"",
+            duties:"Prepared journal entries and reviewed customer and supplier accounts\nProduced monthly financial reports and tracked cash flow\nReconciled bank statements and resolved discrepancies"},
+           {title:"Assistant Accountant",company:"Al Amal Accounting Office",from:"03/2020",to:"12/2021",
+            duties:"Recorded invoices and followed up on customer collections\nFiled VAT returns accurately and on schedule"}],
+      edu:[{degree:"B.Comm in Accounting",school:"Ain Shams University",year:"2019",note:"Very Good"}],
+      skills:"Advanced Excel\nERP systems\nFinancial reporting\nVAT filing",
+      langs:"Arabic: Native\nEnglish: Good",
+      extra:"Advanced Financial Accounting course — 2023"}
+};
+
+function blankExp(){return {title:"",company:"",from:"",to:"",duties:""};}
+function blankEdu(){return {degree:"",school:"",year:"",note:""};}
+function defaultState(){
+  return {lang:"ar",template:"clear",name:"",title:"",phone:"",email:"",city:"",link:"",
+    photo:"",summary:"",exp:[blankExp()],edu:[blankEdu()],skills:"",langs:"",extra:"",
+    activated:false,orderCode:"",sample:""};
+}
+var state = defaultState();
+try{
+  var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+  if(saved && typeof saved === "object"){ state = Object.assign(defaultState(), saved); }
+}catch(e){}
+if(!state.orderCode){
+  state.orderCode = "SRT-" + Math.random().toString(36).slice(2,8).toUpperCase();
+}
+if(state.template === "side") state.template = "color";
+if(!state.exp.length) state.exp = [blankExp()];
+if(!state.edu.length) state.edu = [blankEdu()];
+
+function $(id){return document.getElementById(id);}
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function lines(s){
+  return String(s || "").split(/[\n,،]/).map(function(x){return x.trim();}).filter(Boolean);
+}
+function save(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+}
+function L(){ return LABELS[state.lang]; }
+
+var lastDuties = null;
+
+function buildItemForms(){
+  var l = L();
+  var expHtml = state.exp.map(function(x,i){
+    return '<fieldset class="item"><legend>'+l.exp+' '+(i+1)+'</legend>'+
+      '<div class="row2"><div class="field"><label>'+l.jobTitle+'</label>'+
+      '<input data-exp="'+i+'" data-k="title" value="'+esc(x.title)+'"></div>'+
+      '<div class="field"><label>'+l.company+'</label>'+
+      '<input data-exp="'+i+'" data-k="company" value="'+esc(x.company)+'"></div></div>'+
+      '<div class="row2"><div class="field"><label>'+l.from+'</label>'+
+      '<input dir="ltr" data-exp="'+i+'" data-k="from" value="'+esc(x.from)+'" placeholder="01/2022"></div>'+
+      '<div class="field"><label>'+l.to+'</label>'+
+      '<input dir="ltr" data-exp="'+i+'" data-k="to" value="'+esc(x.to)+'" placeholder="'+l.present+'"></div></div>'+
+      '<div class="field"><label>'+l.duties+'</label>'+
+      '<textarea data-exp="'+i+'" data-k="duties" class="duties">'+esc(x.duties)+'</textarea></div>'+
+      (state.exp.length>1 ? '<button type="button" class="remove-item" data-del-exp="'+i+'">'+l.remove+'</button>' : '')+
+      '</fieldset>';
+  }).join("");
+  $("expList").innerHTML = expHtml;
+  var eduHtml = state.edu.map(function(x,i){
+    return '<fieldset class="item"><legend>'+l.edu+' '+(i+1)+'</legend>'+
+      '<div class="row2"><div class="field"><label>'+l.degree+'</label>'+
+      '<input data-edu="'+i+'" data-k="degree" value="'+esc(x.degree)+'"></div>'+
+      '<div class="field"><label>'+l.school+'</label>'+
+      '<input data-edu="'+i+'" data-k="school" value="'+esc(x.school)+'"></div></div>'+
+      '<div class="row2"><div class="field"><label>'+l.year+'</label>'+
+      '<input dir="ltr" data-edu="'+i+'" data-k="year" value="'+esc(x.year)+'" placeholder="2019"></div>'+
+      '<div class="field"><label>'+l.note+'</label>'+
+      '<input data-edu="'+i+'" data-k="note" value="'+esc(x.note)+'"></div></div>'+
+      (state.edu.length>1 ? '<button type="button" class="remove-item" data-del-edu="'+i+'">'+l.remove+'</button>' : '')+
+      '</fieldset>';
+  }).join("");
+  $("eduList").innerHTML = eduHtml;
+  lastDuties = document.querySelector(".duties");
+}
+
+function sectionHtml(title, inner){
+  if(!inner) return "";
+  return '<div class="cv-sec"><h4>'+esc(title)+'</h4>'+inner+'</div>';
+}
+function tagsHtml(s){
+  var items = lines(s);
+  if(!items.length) return "";
+  var sep = state.lang === "ar" ? "، " : ", ";
+  return '<div class="cv-plain">'+items.map(esc).join(sep)+"</div>";
+}
+function expHtml(){
+  var l = L();
+  var items = state.exp.filter(function(x){return x.title||x.company||x.duties;});
+  if(!items.length) return "";
+  return items.map(function(x){
+    var period = [x.from, x.to || (x.from ? l.present : "")].filter(Boolean).join(" – ");
+    var meta = [x.company, period].filter(Boolean).join(" · ");
+    var duties = lines(x.duties);
+    return '<div class="cv-job"><div class="jt">'+esc(x.title)+'</div>'+
+      (meta ? '<div class="jm">'+esc(meta)+'</div>' : "")+
+      (duties.length ? "<ul>"+duties.map(function(d){return "<li>"+esc(d)+"</li>";}).join("")+"</ul>" : "")+
+      "</div>";
+  }).join("");
+}
+function eduHtml(){
+  var items = state.edu.filter(function(x){return x.degree||x.school;});
+  if(!items.length) return "";
+  return items.map(function(x){
+    var meta = [x.school, x.year, x.note].filter(Boolean).join(" · ");
+    return '<div class="cv-job"><div class="jt">'+esc(x.degree)+'</div>'+
+      (meta ? '<div class="jm">'+esc(meta)+'</div>' : "")+"</div>";
+  }).join("");
+}
+function extraHtml(){
+  var items = lines(state.extra);
+  if(!items.length) return "";
+  return "<ul style='margin:0;padding-inline-start:20px'>"+
+    items.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>";
+}
+function contactHtml(){
+  var parts = [];
+  if(state.city) parts.push("<span>"+esc(state.city)+"</span>");
+  [state.phone, state.email, state.link].forEach(function(v){
+    if(v) parts.push('<span dir="ltr">'+esc(v)+"</span>");
+  });
+  if(!parts.length) return "";
+  return '<div class="cv-contact">'+parts.join("")+"</div>";
+}
+function headHtml(){
+  var l = L();
+  return (state.photo ? '<img class="cv-photo" src="'+state.photo+'" alt="">' : "")+
+    '<div class="cv-name">'+esc(state.name || l.yourName)+"</div>"+
+    '<div class="cv-title">'+esc(state.title || l.yourTitle)+"</div>"+contactHtml();
+}
+
+function render(){
+  var l = L();
+  var sheet = $("cvSheet");
+  sheet.dir = state.lang === "ar" ? "rtl" : "ltr";
+  sheet.className = state.template === "clear" ? "" : "tpl-" + state.template;
+  var wm = state.activated ? "" :
+    '<div class="watermark"><span>'+esc(l.watermark)+"</span></div>";
+  var body = '<div class="cv-head">'+headHtml()+"</div>"+
+    sectionHtml(l.summary, state.summary ? '<div class="cv-plain">'+esc(state.summary)+"</div>" : "")+
+    sectionHtml(l.experience, expHtml())+
+    sectionHtml(l.education, eduHtml())+
+    sectionHtml(l.skills, tagsHtml(state.skills))+
+    sectionHtml(l.languages, tagsHtml(state.langs))+
+    sectionHtml(l.extra, extraHtml());
+  sheet.innerHTML = wm + body;
+  updateReadiness();
+  fitSheet();
+  updateWa();
+  save();
+}
+
+function updateReadiness(){
+  var ar = state.lang === "ar";
+  var hasExp = state.exp.some(function(x){return x.title && x.company && x.from;});
+  var items = [
+    [!!(state.name && state.title), ar ? "الاسم والمسمى الوظيفي" : "Name and job title"],
+    [!!(state.phone && state.email), ar ? "بيانات التواصل (موبايل وإيميل)" : "Contact details (phone and email)"],
+    [state.summary.trim().length >= 40, ar ? "ملخص مهني واضح" : "Clear professional summary"],
+    [hasExp, ar ? "خبرة واحدة على الأقل بتواريخ" : "At least one job with dates"],
+    [lines(state.skills).length >= 3, ar ? "مهارات مكتوبة كلمات مفتاحية" : "Skills written as keywords"],
+    [state.edu.some(function(x){return x.degree;}), ar ? "التعليم" : "Education"]
+  ];
+  $("readinessList").innerHTML = items.map(function(it){
+    return '<li class="'+(it[0] ? "done" : "")+'">'+esc(it[1])+"</li>";
+  }).join("");
+}
+function fitSheet(){
+  var viewport = $("sheetViewport");
+  var scaleBox = $("sheetScale");
+  var sheet = $("cvSheet");
+  if(!viewport || !scaleBox || !sheet) return;
+  var w = viewport.clientWidth;
+  if(!w) return; /* hidden on mobile form tab; refit when tab opens */
+  var s = Math.min(1, w / 794);
+  scaleBox.style.transform = "scale(" + s + ")";
+  scaleBox.style.height = (sheet.offsetHeight * s) + "px";
+}
+
+function updateWa(){
+  $("orderCode").textContent = state.orderCode;
+  var name = state.name || "—";
+  var msg = "أهلًا، أنا " + name + ". حوّلت 100 جنيه InstaPay لعمل سيرتي الذاتية على موقع سيرتي، وكود طلبي " +
+    state.orderCode + ". دي صورة التحويل، ومحتاج كود التفعيل.";
+  $("waLink").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+}
+</script>
+<script>
+"use strict";
+function syncFormFromState(){
+  $("fTemplate").value = state.template;
+  $("fName").value = state.name; $("fTitle").value = state.title;
+  $("fPhone").value = state.phone; $("fEmail").value = state.email;
+  $("fCity").value = state.city; $("fLink").value = state.link;
+  $("fSummary").value = state.summary; $("fSkills").value = state.skills;
+  $("fLangs").value = state.langs; $("fExtra").value = state.extra;
+  $("langAr").className = state.lang === "ar" ? "on" : "";
+  $("langEn").className = state.lang === "en" ? "on" : "";
+  buildItemForms();
+  buildPhrases();
+}
+function buildPhrases(){
+  var sel = $("phraseCat");
+  var cats = Object.keys(PHRASES);
+  if(!sel.options.length){
+    sel.innerHTML = cats.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+"</option>";}).join("");
+  }
+  var list = PHRASES[sel.value || cats[0]][state.lang];
+  $("phraseChips").innerHTML = list.map(function(p){
+    return '<button type="button" class="chip" data-phrase="'+esc(p)+'">'+esc(p)+"</button>";
+  }).join("");
+}
+
+var SIMPLE_FIELDS = {fName:"name",fTitle:"title",fPhone:"phone",fEmail:"email",
+  fCity:"city",fLink:"link",fSummary:"summary",fSkills:"skills",fLangs:"langs",fExtra:"extra"};
+Object.keys(SIMPLE_FIELDS).forEach(function(id){
+  $(id).addEventListener("input", function(){
+    state[SIMPLE_FIELDS[id]] = $(id).value;
+    state.sample = "";
+    render();
+  });
+});
+$("fTemplate").addEventListener("change", function(){
+  state.template = $("fTemplate").value; render();
+});
+document.querySelectorAll("[data-pick-tpl]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.template = btn.getAttribute("data-pick-tpl");
+    $("fTemplate").value = state.template;
+    render();
+    var b=document.getElementById("builder"); if(b.scrollIntoView) b.scrollIntoView({behavior:"smooth"});
+  });
+});
+function applySample(lang){
+  var s = SAMPLES[lang];
+  ["name","title","phone","email","city","link","summary","skills","langs","extra"].forEach(function(k){
+    state[k] = s[k];
+  });
+  state.exp = JSON.parse(JSON.stringify(s.exp));
+  state.edu = JSON.parse(JSON.stringify(s.edu));
+  state.sample = lang;
+}
+function sampleMatches(lang){
+  var s = SAMPLES[lang];
+  var fields = ["name","title","phone","email","city","link","summary","skills","langs","extra"];
+  for(var i=0;i<fields.length;i++){
+    if(state[fields[i]] !== s[fields[i]]) return false;
+  }
+  return JSON.stringify(state.exp) === JSON.stringify(s.exp) &&
+         JSON.stringify(state.edu) === JSON.stringify(s.edu);
+}
+function setLang(lang){
+  /* Untouched sample data switches language with the toggle;
+     anything the customer typed themselves is never replaced. */
+  if(state.sample && state.sample !== lang){
+    applySample(lang);
+    state.lang = lang;
+    syncFormFromState();
+    render();
+    return;
+  }
+  state.lang = lang;
+  $("langAr").className = lang === "ar" ? "on" : "";
+  $("langEn").className = lang === "en" ? "on" : "";
+  buildItemForms(); buildPhrases(); render();
+}
+$("langAr").addEventListener("click", function(){ setLang("ar"); });
+$("langEn").addEventListener("click", function(){ setLang("en"); });
+
+document.addEventListener("input", function(e){
+  var t = e.target;
+  if(t.hasAttribute && t.hasAttribute("data-exp")){
+    state.exp[+t.getAttribute("data-exp")][t.getAttribute("data-k")] = t.value;
+    state.sample = "";
+    if(t.classList.contains("duties")) lastDuties = t;
+    render();
+  }
+  if(t.hasAttribute && t.hasAttribute("data-edu")){
+    state.edu[+t.getAttribute("data-edu")][t.getAttribute("data-k")] = t.value;
+    state.sample = "";
+    render();
+  }
+});
+document.addEventListener("focusin", function(e){
+  if(e.target.classList && e.target.classList.contains("duties")) lastDuties = e.target;
+});
+document.addEventListener("click", function(e){
+  var t = e.target;
+  if(t.hasAttribute && t.hasAttribute("data-del-exp")){
+    state.exp.splice(+t.getAttribute("data-del-exp"),1); state.sample = ""; buildItemForms(); render();
+  }
+  if(t.hasAttribute && t.hasAttribute("data-del-edu")){
+    state.edu.splice(+t.getAttribute("data-del-edu"),1); state.sample = ""; buildItemForms(); render();
+  }
+  if(t.hasAttribute && t.hasAttribute("data-phrase")){
+    var target = (lastDuties && document.body.contains(lastDuties)) ?
+      lastDuties : document.querySelector(".duties");
+    if(target){
+      var idx = +target.getAttribute("data-exp");
+      var cur = state.exp[idx].duties.trim();
+      state.exp[idx].duties = cur ? cur + "\n" + t.getAttribute("data-phrase")
+                                   : t.getAttribute("data-phrase");
+      target.value = state.exp[idx].duties;
+      state.sample = "";
+      target.focus();
+      render();
+    }
+  }
+});
+$("addExp").addEventListener("click", function(){
+  state.exp.push(blankExp()); state.sample = ""; buildItemForms(); render();
+});
+$("addEdu").addEventListener("click", function(){
+  state.edu.push(blankEdu()); state.sample = ""; buildItemForms(); render();
+});
+$("phraseCat").addEventListener("change", buildPhrases);
+
+$("fPhoto").addEventListener("change", function(){
+  var file = $("fPhoto").files && $("fPhoto").files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){ state.photo = reader.result; render(); };
+  reader.readAsDataURL(file);
+});
+$("fillSample").addEventListener("click", function(){
+  applySample(state.lang);
+  syncFormFromState(); render();
+});
+$("clearAll").addEventListener("click", function(){
+  var keep = {lang:state.lang, template:state.template,
+              activated:state.activated, orderCode:state.orderCode};
+  state = Object.assign(defaultState(), keep);
+  $("fPhoto").value = "";
+  syncFormFromState(); render();
+});
+
+$("mtabForm").addEventListener("click", function(){
+  document.body.setAttribute("data-mtab","form");
+  $("mtabForm").className = "on"; $("mtabPreview").className = "";
+});
+$("mtabPreview").addEventListener("click", function(){
+  document.body.setAttribute("data-mtab","preview");
+  $("mtabPreview").className = "on"; $("mtabForm").className = "";
+  requestAnimationFrame(fitSheet);
+});
+window.addEventListener("resize", fitSheet);
+window.addEventListener("orientationchange", function(){ setTimeout(fitSheet, 60); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitSheet);
+
+$("copyNumber").addEventListener("click", function(){
+  function done(){ $("copyMsg").textContent = "اتنسخ"; $("copyMsg").className = "msg ok"; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(PAY_NUMBER).then(done, function(){
+      $("copyMsg").textContent = "انسخه يدوي: " + PAY_NUMBER;
+    });
+  }else{
+    $("copyMsg").textContent = "انسخه يدوي: " + PAY_NUMBER;
+  }
+});
+
+function showDownloads(){
+  $("downloads").className = "downloads show";
+  $("pdfHint").style.display = "block";
+}
+$("activateBtn").addEventListener("click", function(){
+  var code = $("fCode").value.trim().toUpperCase();
+  if(code === ACTIVATION_CODE){
+    state.activated = true;
+    $("activateMsg").textContent = "اتفعّل. العلامة المائية اتشالت، حمّل ملفاتك من الأزرار اللي ظهرت تحت الرسالة دي.";
+    $("activateMsg").className = "msg ok";
+    showDownloads(); render();
+    requestAnimationFrame(function(){
+      var d = $("downloads");
+      if(d.scrollIntoView) d.scrollIntoView({behavior:"smooth", block:"center"});
+    });
+  }else{
+    $("activateMsg").textContent = "الكود مش مظبوط. اتأكد منه، ولو دفعت ولسه ما وصلكش كلّمنا واتساب.";
+    $("activateMsg").className = "msg err";
+  }
+});
+$("dlPdf").addEventListener("click", function(){ window.print(); });
+
+function wordSection(title, inner){
+  if(!inner) return "";
+  return '<h2 style="font-size:14pt;color:#14301f;border-bottom:1.5pt solid #175c3a;padding-bottom:3pt;margin:16pt 0 7pt">'+
+    esc(title)+"</h2>"+inner;
+}
+function buildWordDoc(){
+  var l = L();
+  var dir = state.lang === "ar" ? "rtl" : "ltr";
+  var font = state.lang === "ar" ? "Tahoma, Arial, sans-serif" : "Arial, Helvetica, sans-serif";
+  var contactParts = [];
+  if(state.city) contactParts.push(esc(state.city));
+  [state.phone, state.email, state.link].forEach(function(v){
+    if(v) contactParts.push('<span dir="ltr">'+esc(v)+"</span>");
+  });
+  var contact = contactParts.join(" &nbsp;·&nbsp; ");
+  var exp = state.exp.filter(function(x){return x.title||x.company||x.duties;}).map(function(x){
+    var period = [x.from, x.to || (x.from ? l.present : "")].filter(Boolean).join(" – ");
+    var meta = [x.company, period].filter(Boolean).join(" · ");
+    var duties = lines(x.duties);
+    return '<p style="margin:0 0 2pt"><b>'+esc(x.title)+"</b></p>"+
+      (meta ? '<p style="margin:0 0 3pt;color:#555;font-size:10pt">'+esc(meta)+"</p>" : "")+
+      (duties.length ? '<ul style="margin:0 0 10pt">'+duties.map(function(d){
+        return "<li>"+esc(d)+"</li>";}).join("")+"</ul>" : "");
+  }).join("");
+  var edu = state.edu.filter(function(x){return x.degree||x.school;}).map(function(x){
+    var meta = [x.school, x.year, x.note].filter(Boolean).join(" · ");
+    return '<p style="margin:0 0 2pt"><b>'+esc(x.degree)+"</b></p>"+
+      (meta ? '<p style="margin:0 0 8pt;color:#555;font-size:10pt">'+esc(meta)+"</p>" : "");
+  }).join("");
+  function listOf(s){
+    var items = lines(s);
+    return items.length ? '<ul style="margin:0 0 8pt">'+items.map(function(x){
+      return "<li>"+esc(x)+"</li>";}).join("")+"</ul>" : "";
+  }
+  var photo = state.photo ?
+    '<img src="'+state.photo+'" width="110" style="float:'+(dir==="rtl"?"left":"right")+'">' : "";
+  return '<html xmlns:o="urn:schemas-microsoft-com:office:office" '+
+    'xmlns:w="urn:schemas-microsoft-com:office:word" '+
+    'xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8">'+
+    "<title>"+esc(state.name || "CV")+"</title>"+
+    "<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->"+
+    "</head><body dir=\""+dir+"\" style=\"font-family:"+font+";font-size:11.5pt;line-height:1.55;color:#222\">"+
+    photo+
+    '<h1 style="font-size:24pt;color:#14301f;margin:0 0 2pt">'+esc(state.name || l.yourName)+"</h1>"+
+    '<p style="font-size:13.5pt;color:#175c3a;font-weight:bold;margin:0 0 5pt">'+esc(state.title || l.yourTitle)+"</p>"+
+    (contact ? '<p style="font-size:10pt;color:#555;margin:0 0 6pt">'+contact+"</p>" : "")+
+    wordSection(l.summary, state.summary ? "<p>"+esc(state.summary)+"</p>" : "")+
+    wordSection(l.experience, exp)+
+    wordSection(l.education, edu)+
+    wordSection(l.skills, listOf(state.skills))+
+    wordSection(l.languages, listOf(state.langs))+
+    wordSection(l.extra, listOf(state.extra))+
+    "</body></html>";
+}
+$("dlWord").addEventListener("click", function(){
+  var blob = new Blob(["\ufeff" + buildWordDoc()], {type:"application/msword"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (state.name ? state.name.replace(/[\\/:*?"<>|]/g,"").trim() : "CV") + ".doc";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+});
+
+if(!state.sample){
+  if(sampleMatches("ar")) state.sample = "ar";
+  else if(sampleMatches("en")) state.sample = "en";
+}
+if(state.sample && state.sample !== state.lang) applySample(state.lang);
+syncFormFromState();
+if(state.activated) showDownloads();
+render();
+</script>
+</body>
+</html>
