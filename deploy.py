@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deploy Sirty (index.html + demo/*.webp) as a Cloudflare Worker named `sirty`.
+"""Deploy Sirty (index.html + worker.js + demo/*.webp) as a Cloudflare Worker named `sirty`.
 
 The page is one static HTML file embedded in the worker. The six template
 demo images live in a Workers KV namespace (`sirty-demo`) and are served
@@ -8,6 +8,7 @@ connector CLI's argument-size limit. Uses the Muse Cloudflare connector
 CLI. No secrets in this file.
 """
 import base64
+import gzip
 import json
 import subprocess
 from pathlib import Path
@@ -62,28 +63,25 @@ def upload_demo_images(namespace_id):
 
 def upload_worker(namespace_id):
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    worker = (
-        "const HTML = " + json.dumps(html, ensure_ascii=False) + ";\n"
-        "export default { async fetch(request, env) {\n"
-        "  const path = new URL(request.url).pathname;\n"
-        "  if (path.startsWith('/demo/')) {\n"
-        "    const img = await env.DEMO.get(path.slice(6), { type: 'arrayBuffer' });\n"
-        "    if (!img) return new Response('not found', { status: 404 });\n"
-        "    return new Response(img, { headers: {\n"
-        "      'content-type': 'image/webp',\n"
-        "      'cache-control': 'public, max-age=86400'\n"
-        "    }});\n"
-        "  }\n"
-        "  return new Response(HTML, { headers: {\n"
-        "    'content-type': 'text/html; charset=utf-8',\n"
-        "    'cache-control': 'public, max-age=300'\n"
-        "  }});\n"
-        "}};\n"
-    )
+    worker_src = (ROOT / "worker.js").read_text(encoding="utf-8")
+    assert "__SIRTY_HTML_GZ_B64__" in worker_src
+    # The connector CLI has an argument-size limit, so the page ships
+    # gzip-compressed inside the worker and is decompressed at runtime.
+    html_b64 = base64.b64encode(
+        gzip.compress(html.encode("utf-8"), 9)).decode()
+    worker = worker_src.replace("__SIRTY_HTML_GZ_B64__", html_b64)
     code = f"""async () => {{
+      const settings = await cloudflare.request({{ method: "GET",
+        path: `/accounts/${{accountId}}/workers/scripts/{WORKER_NAME}/settings` }});
       const metadata = {{ main_module: "worker.js", compatibility_date: "2026-12-01",
         bindings: [{{ type: "kv_namespace", name: "DEMO",
-                      namespace_id: "{namespace_id}" }}] }};
+                      namespace_id: "{namespace_id}" }},
+                   {{ type: "durable_object_namespace", name: "CODES",
+                      class_name: "SirtyCodes" }}] }};
+      if (!(settings.result && settings.result.migration_tag)) {{
+        metadata.migrations = {{ new_tag: "v1",
+          new_sqlite_classes: ["SirtyCodes"] }};
+      }}
       const form = new FormData();
       form.append("metadata", new Blob([JSON.stringify(metadata)], {{ type: "application/json" }}));
       form.append("worker.js", new Blob([{json.dumps(worker)}], {{ type: "application/javascript+module" }}), "worker.js");

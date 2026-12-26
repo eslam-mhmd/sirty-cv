@@ -233,7 +233,7 @@ ol.pay-steps li{margin-bottom:8px}
       <ul class="ticks">
         <li>عربي وإنجليزي مظبوطين في الاتجاه والتنسيق، لشغل مصر والخليج</li>
         <li>جمل جاهزة تساعدك تكتب مهام شغلك بدل الخانة الفاضية</li>
-        <li>متوافق مع أنظمة الفرز (ATS): عمود واحد وعناوين قياسية ونص حقيقي</li>
+        <li>متوافق مع أنظمة الفرز (ATS): عمود واحد وعناوين قياسية، وملف Word نصي قابل للقراءة الآلية</li>
         <li>معاينة كاملة قبل الدفع، وبياناتك بتفضل على جهازك</li>
         <li>تعديلات لمدة 7 أيام بعد الدفع لو احتجت تغيّر حاجة</li>
       </ul>
@@ -414,9 +414,9 @@ ol.pay-steps li{margin-bottom:8px}
           <li>ابعت صورة التحويل على واتساب مع كود طلبك: <span class="order-code" id="orderCode"></span><br>
             <a class="btn small" id="waLink" href="#" target="_blank" rel="noopener" style="margin-top:8px">ابعت إثبات الدفع واتساب</a>
           </li>
-          <li>هيوصلك كود تفعيل. اكتبه في الخانة اللي جنبك، والعلامة المائية هتتشال وأزرار التحميل هتظهر.</li>
+          <li>هيوصلك كود تفعيل لمرة واحدة. اكتبه في الخانة اللي جنبك على نفس الجهاز والمتصفح اللي هتحمّل منه، والعلامة المائية هتتشال وأزرار التحميل هتظهر لمدة 7 أيام.</li>
         </ol>
-        <p class="mini-note">لو احتجت تعديل بعد الدفع خلال 7 أيام، ارجع لنفس الجهاز وعدّل بياناتك وحمّل من جديد، أو كلّمنا واتساب.</p>
+        <p class="mini-note">الكود بيشتغل مرة واحدة على جهاز واحد. لو احتجت تعديل خلال 7 أيام ارجع لنفس الجهاز والمتصفح وعدّل وحمّل من جديد. لو غيّرت جهازك أو مسحت متصفحك، كلّمنا واتساب وهنبعت لك كود بديل.</p>
       </div>
       <div class="panel">
         <h3>كود التفعيل</h3>
@@ -429,8 +429,9 @@ ol.pay-steps li{margin-bottom:8px}
         <div class="downloads" id="downloads">
           <button type="button" class="btn" id="dlPdf">تحميل PDF</button>
           <button type="button" class="btn ghost" id="dlWord">تحميل Word</button>
+          <button type="button" class="btn ghost small" id="dlPdfPrint">حفظ PDF نصي عبر الطباعة</button>
         </div>
-        <p class="mini-note" id="pdfHint" style="display:none">في نافذة الطباعة اختار «حفظ بتنسيق PDF» أو Save as PDF، وتأكد إن المقاس A4.</p>
+        <p class="mini-note" id="pdfHint" style="display:none">زر «تحميل PDF» بينزّل الملف على طول بنفس شكل المعاينة. لو هتقدم على شركة بتفرز السير آليًا (ATS)، ابعت ملف Word أو النسخة النصية من زر الطباعة، لأن نصها قابل للقراءة الآلية. في نافذة الطباعة اختار «حفظ بتنسيق PDF» وتأكد إن المقاس A4.</p>
       </div>
     </div>
   </div>
@@ -445,11 +446,11 @@ ol.pay-steps li{margin-bottom:8px}
     <details class="faq"><summary>هدفع إزاي؟</summary>
       <p>حوّل 100 جنيه بـ InstaPay على 01069160401، وابعت صورة التحويل واتساب مع كود طلبك، وهيوصلك كود التفعيل.</p></details>
     <details class="faq"><summary>إيه اللي هستلمه؟</summary>
-      <p>ملف PDF جاهز للإرسال، وملف Word تقدر تعدّل عليه بعدين. والتعديلات من الموقع نفسه مفتوحة 7 أيام من الدفع.</p></details>
+      <p>ملف PDF بينزل بضغطة واحدة بنفس شكل المعاينة، وملف Word نصي تقدر تعدّل عليه بعدين وهو الأنسب لأنظمة الفرز الآلي (ATS). والتعديلات والتحميل من نفس المتصفح مفتوحين 7 أيام من التفعيل.</p></details>
     <details class="faq"><summary>بياناتي بتروح فين؟</summary>
       <p>بتفضل على جهازك. الموقع بيحفظها في متصفحك عشان ما تضيعش لو الصفحة قفلت، ومفيش حساب ولا تسجيل.</p></details>
     <details class="faq"><summary>يعني إيه متوافق مع أنظمة الفرز (ATS)؟</summary>
-      <p>يعني بنية السيرة سهلة القراءة آليًا: عمود واحد، عناوين أقسام قياسية، بيانات تواصل كنص عادي، ومهارات مكتوبة كلمات. ده بيساعد النظام يقرأ سيرتك صح، لكنه مش وعد بقبول أو تجاوز أي نظام، لأن القرار في الآخر لجهة التوظيف.</p></details>
+      <p>يعني بنية السيرة سهلة القراءة آليًا: عمود واحد، عناوين أقسام قياسية، بيانات تواصل كنص عادي، ومهارات مكتوبة كلمات. ده بيساعد النظام يقرأ سيرتك صح، لكنه مش وعد بقبول أو تجاوز أي نظام، لأن القرار في الآخر لجهة التوظيف. وللتقديم الآلي ابعت ملف Word أو نسخة PDF النصية من زر الطباعة.</p></details>
     <details class="faq"><summary>ينفع عربي وإنجليزي؟</summary>
       <p>أيوه، اختار لغة السيرة من زرار اللغة فوق البنّاء، والاتجاه والعناوين بيتظبطوا لوحدهم. اكتب المحتوى بلغة السيرة اللي اخترتها.</p></details>
   </div>
@@ -465,7 +466,6 @@ ol.pay-steps li{margin-bottom:8px}
 </div>
 <script>
 "use strict";
-var ACTIVATION_CODE = "SRT-7K4M9";
 var PAY_NUMBER = "01069160401";
 var WA_NUMBER = "201069160401";
 var LS_KEY = "sirty-v1";
@@ -568,7 +568,7 @@ function blankEdu(){return {degree:"",school:"",year:"",note:""};}
 function defaultState(){
   return {lang:"ar",template:"clear",name:"",title:"",phone:"",email:"",city:"",link:"",
     photo:"",summary:"",exp:[blankExp()],edu:[blankEdu()],skills:"",langs:"",extra:"",
-    activated:false,orderCode:"",sample:""};
+    activatedUntil:0,orderCode:"",sample:""};
 }
 var state = defaultState();
 try{
@@ -579,6 +579,8 @@ if(!state.orderCode){
   state.orderCode = "SRT-" + Math.random().toString(36).slice(2,8).toUpperCase();
 }
 if(state.template === "side") state.template = "color";
+delete state.activated; /* old static-code activation no longer counts */
+if(typeof state.activatedUntil !== "number") state.activatedUntil = 0;
 if(!state.exp.length) state.exp = [blankExp()];
 if(!state.edu.length) state.edu = [blankEdu()];
 
@@ -595,6 +597,7 @@ function save(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
 }
 function L(){ return LABELS[state.lang]; }
+function isActivated(){ return state.activatedUntil > Date.now(); }
 
 var lastDuties = null;
 
@@ -693,7 +696,7 @@ function render(){
   var sheet = $("cvSheet");
   sheet.dir = state.lang === "ar" ? "rtl" : "ltr";
   sheet.className = "tpl-" + state.template;
-  var wm = state.activated ? "" :
+  var wm = isActivated() ? "" :
     '<div class="watermark" aria-hidden="true">' +
     "<span>معاينة • Preview</span><span>معاينة • Preview</span>" +
     "<span>معاينة • Preview</span><span>معاينة • Preview</span></div>";
@@ -882,7 +885,7 @@ $("fillSample").addEventListener("click", function(){
 });
 $("clearAll").addEventListener("click", function(){
   var keep = {lang:state.lang, template:state.template,
-              activated:state.activated, orderCode:state.orderCode};
+              activatedUntil:state.activatedUntil, orderCode:state.orderCode};
   state = Object.assign(defaultState(), keep);
   $("fPhoto").value = "";
   syncFormFromState(); render();
@@ -913,98 +916,488 @@ function showDownloads(){
   $("pdfHint").style.display = "block";
 }
 $("activateBtn").addEventListener("click", function(){
-  var code = $("fCode").value.trim().toUpperCase();
-  if(code === ACTIVATION_CODE){
-    state.activated = true;
-    $("activateMsg").textContent = "اتفعّل. العلامة المائية اتشالت، حمّل ملفاتك من الأزرار اللي ظهرت تحت الرسالة دي.";
-    $("activateMsg").className = "msg ok";
-    showDownloads(); render();
-    requestAnimationFrame(function(){
-      var d = $("downloads");
-      if(d.scrollIntoView) d.scrollIntoView({behavior:"smooth", block:"center"});
+  var btn = $("activateBtn");
+  var code = $("fCode").value.trim().toUpperCase().replace(/\s+/g, "");
+  if(!code){
+    $("activateMsg").textContent = "اكتب كود التفعيل اللي وصلك بعد الدفع الأول.";
+    $("activateMsg").className = "msg err";
+    return;
+  }
+  btn.disabled = true;
+  $("activateMsg").textContent = "بيتحقق من الكود…";
+  $("activateMsg").className = "msg";
+  fetch("/api/activate", {
+    method:"POST",
+    headers:{"content-type":"application/json"},
+    body:JSON.stringify({code:code})
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      return {status:res.status, data:data};
     });
-  }else{
-    $("activateMsg").textContent = "الكود مش مظبوط. اتأكد منه، ولو دفعت ولسه ما وصلكش كلّمنا واتساب.";
+  }).then(function(r){
+    if(r.status === 200 && r.data.ok){
+      state.activatedUntil = r.data.expiresAt;
+      save();
+      $("activateMsg").textContent =
+        "اتفعّل على الجهاز ده لمدة 7 أيام. العلامة المائية اتشالت، حمّل ملفاتك من الأزرار اللي ظهرت تحت الرسالة دي.";
+      $("activateMsg").className = "msg ok";
+      showDownloads(); render();
+      requestAnimationFrame(function(){
+        var d = $("downloads");
+        if(d.scrollIntoView) d.scrollIntoView({behavior:"smooth", block:"center"});
+      });
+    }else if(r.data.error === "used"){
+      $("activateMsg").textContent =
+        "الكود ده اتستخدم قبل كده، وكل كود بيشتغل مرة واحدة على جهاز واحد. لو ده جهازك ومسحت المتصفح أو غيّرت الجهاز، كلّمنا واتساب وهنبعت لك كود بديل.";
+      $("activateMsg").className = "msg err";
+    }else if(r.data.error === "rate"){
+      $("activateMsg").textContent =
+        "محاولات كتير غلط. استنى ربع ساعة وجرّب تاني، أو كلّمنا واتساب.";
+      $("activateMsg").className = "msg err";
+    }else{
+      $("activateMsg").textContent =
+        "الكود مش مظبوط. اتأكد منه حرف حرف، ولو دفعت ولسه ما وصلكش كلّمنا واتساب.";
+      $("activateMsg").className = "msg err";
+    }
+  }).catch(function(){
+    $("activateMsg").textContent =
+      "السيرفر ما ردش، فالتفعيل ما تمش. اتأكد من النت وجرّب تاني، ولو استمرت كلّمنا واتساب.";
+    $("activateMsg").className = "msg err";
+  }).then(function(){ btn.disabled = false; });
+});
+
+/* ===== Downloads: direct PDF + real .docx (Office Open XML) =====
+   Word: a genuine .docx built in the browser (stored ZIP + CRC32 +
+   document.xml), no libraries, so it opens in Word on mobile.
+   PDF: one-click download rendered from the preview (html2canvas +
+   jsPDF, lazy-loaded from CDN only when the button is pressed).
+   The direct PDF is image-based, so its text is not machine-readable;
+   the print route stays as a secondary option for a text PDF (ATS),
+   and the .docx is fully textual. */
+
+/*DOCX_START*/
+var DOCX_TPL = {
+  clear:  {name:"16324F", title:"3D6391", contact:"555555", sec:"16324F",
+           secBorder:{val:"single", sz:18, color:"16324F"}, secShade:"", headShade:"", align:""},
+  classic:{name:"1A1A1A", title:"555555", contact:"666666", sec:"1A1A1A",
+           secBorder:{val:"double", sz:18, color:"A8842C"}, secShade:"", headShade:"", align:"center"},
+  color:  {name:"FFFFFF", title:"A8C6E0", contact:"D7E5F2", sec:"173F5F",
+           secBorder:null, secShade:"E3EDF7", headShade:"173F5F", align:""}
+};
+
+var CRC_TABLE = null;
+function crc32(bytes){
+  if(!CRC_TABLE){
+    CRC_TABLE = [];
+    for(var n = 0; n < 256; n++){
+      var c = n;
+      for(var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      CRC_TABLE[n] = c >>> 0;
+    }
+  }
+  var crc = 0xFFFFFFFF;
+  for(var i = 0; i < bytes.length; i++)
+    crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+/* Minimal stored (uncompressed) ZIP writer: enough for .docx. */
+function zipStore(files){
+  var enc = new TextEncoder();
+  var chunks = [], central = [], offset = 0;
+  function u16(v){ return [v & 0xFF, (v >>> 8) & 0xFF]; }
+  function u32(v){ return [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]; }
+  files.forEach(function(f){
+    var name = enc.encode(f.name);
+    var data = (typeof f.data === "string") ? enc.encode(f.data) : f.data;
+    var crc = crc32(data);
+    var local = new Uint8Array([].concat(
+      u32(0x04034B50), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21),
+      u32(crc), u32(data.length), u32(data.length),
+      u16(name.length), u16(0)));
+    chunks.push(local, name, data);
+    central.push(new Uint8Array([].concat(
+      u32(0x02014B50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21),
+      u32(crc), u32(data.length), u32(data.length),
+      u16(name.length), u16(0), u16(0), u16(0), u16(0),
+      u32(0), u32(offset))), name);
+    offset += local.length + name.length + data.length;
+  });
+  var centralSize = central.reduce(function(s, c){ return s + c.length; }, 0);
+  var end = new Uint8Array([].concat(
+    u32(0x06054B50), u16(0), u16(0),
+    u16(files.length), u16(files.length),
+    u32(centralSize), u32(offset), u16(0)));
+  return new Blob(chunks.concat(central, [end]),
+    {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+
+function xesc(s){
+  return String(s == null ? "" : s)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/* One text run. opts: pt, bold, color, font, rtl, caps, spacing(twips) */
+function dxRun(text, o){
+  o = o || {};
+  var half = Math.round((o.pt || 11) * 2);
+  var font = o.font || "Tahoma";
+  var rPr = '<w:rPr><w:rFonts w:ascii="' + font + '" w:hAnsi="' + font +
+    '" w:cs="' + font + '"/>' +
+    (o.bold ? "<w:b/><w:bCs/>" : "") +
+    (o.caps ? "<w:caps/>" : "") +
+    (o.color ? '<w:color w:val="' + o.color + '"/>' : "") +
+    (o.spacing ? '<w:spacing w:val="' + o.spacing + '"/>' : "") +
+    '<w:sz w:val="' + half + '"/><w:szCs w:val="' + half + '"/>' +
+    (o.rtl ? "<w:rtl/>" : '<w:rtl w:val="false"/>') + "</w:rPr>";
+  return "<w:r>" + rPr + '<w:t xml:space="preserve">' + xesc(text) + "</w:t></w:r>";
+}
+
+/* One paragraph. opts: align, rtl, before/after (twips), line (240=single),
+   border {val,sz,color}, shade, bullet, keepNext */
+function dxPara(runs, o){
+  o = o || {};
+  var pPr = "<w:pPr>";
+  if(o.keepNext) pPr += "<w:keepNext/>";
+  if(o.bullet) pPr += '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>';
+  if(o.border) pPr += '<w:pBdr><w:bottom w:val="' + o.border.val +
+    '" w:sz="' + o.border.sz + '" w:space="4" w:color="' + o.border.color + '"/></w:pBdr>';
+  if(o.shade) pPr += '<w:shd w:val="clear" w:color="auto" w:fill="' + o.shade + '"/>';
+  if(o.rtl) pPr += "<w:bidi/>";
+  pPr += '<w:spacing w:before="' + (o.before || 0) + '" w:after="' + (o.after || 0) +
+    '" w:line="' + (o.line || 300) + '" w:lineRule="auto"/>';
+  if(o.align) pPr += '<w:jc w:val="' + o.align + '"/>';
+  pPr += "</w:pPr>";
+  return "<w:p>" + pPr + runs + "</w:p>";
+}
+
+function dxPhoto(){
+  var m = /^data:image\/(png|jpe?g);base64,(.+)$/.exec(state.photo || "");
+  if(!m) return null;
+  var bin = atob(m[2]);
+  var bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return {ext:(m[1] === "png" ? "png" : "jpeg"), bytes:bytes};
+}
+function dxPhotoPara(rtl){
+  var cx = 1005840, cy = 1193760; /* ~1.1 x 1.3 inch in EMU */
+  var drawing =
+    "<w:r><w:drawing>" +
+    '<wp:inline distT="0" distB="0" distL="0" distR="0">' +
+    '<wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+    '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+    '<wp:docPr id="1" name="Photo"/>' +
+    '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+    "<a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\">" +
+    "<pic:pic><pic:nvPicPr><pic:cNvPr id=\"0\" name=\"photo\"/><pic:cNvPicPr/></pic:nvPicPr>" +
+    '<pic:blipFill><a:blip r:embed="rIdPhoto"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+    '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>' +
+    '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
+    "</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>";
+  return dxPara(drawing, {rtl:rtl, align:(rtl ? "left" : "right"), after:80});
+}
+
+function buildDocxBlob(){
+  var l = L();
+  var rtl = state.lang === "ar";
+  var tpl = DOCX_TPL[state.template] || DOCX_TPL.clear;
+  var font = state.template === "classic"
+    ? (rtl ? "Traditional Arabic" : "Georgia")
+    : (rtl ? "Tahoma" : "Arial");
+  var photo = dxPhoto();
+  var body = "";
+
+  if(photo) body += dxPhotoPara(rtl);
+  body += dxPara(dxRun(state.name || l.yourName,
+      {pt:24, bold:true, color:tpl.name, font:font, rtl:rtl}),
+    {rtl:rtl, align:tpl.align, shade:tpl.headShade,
+     before:(tpl.headShade ? 300 : 60), after:20, line:400, keepNext:true});
+  body += dxPara(dxRun(state.title || l.yourTitle,
+      {pt:13.5, bold:true, color:tpl.title, font:font, rtl:rtl}),
+    {rtl:rtl, align:tpl.align, shade:tpl.headShade, after:40, keepNext:true});
+  var contactRuns = [];
+  if(state.city) contactRuns.push(dxRun(state.city,
+    {pt:10, color:tpl.contact, font:font, rtl:rtl}));
+  [state.phone, state.email, state.link].forEach(function(v){
+    if(v) contactRuns.push(dxRun("\u2066" + v + "\u2069", {pt:10, color:tpl.contact, font:font, rtl:false}));
+  });
+  if(contactRuns.length){
+    body += dxPara(contactRuns.join(dxRun("  ·  ",
+        {pt:10, color:tpl.contact, font:font, rtl:rtl})),
+      {rtl:rtl, align:tpl.align, shade:tpl.headShade,
+       after:(tpl.headShade ? 200 : 120), keepNext:true});
+  } else if(tpl.headShade){
+    body += dxPara("", {rtl:rtl, shade:tpl.headShade, after:200});
+  }
+
+  function section(title, inner){
+    if(!inner) return "";
+    var t = (!rtl && state.template === "classic") ? title.toUpperCase() : title;
+    return dxPara(dxRun(t, {pt:14, bold:true, color:tpl.sec, font:font, rtl:rtl,
+        spacing:(!rtl && state.template === "classic") ? 20 : 0}),
+      {rtl:rtl, before:320, after:140, border:tpl.secBorder, shade:tpl.secShade,
+       keepNext:true}) + inner;
+  }
+  function bullets(items){
+    return items.map(function(x){
+      return dxPara(dxRun(x, {pt:11, font:font, rtl:rtl}),
+        {rtl:rtl, bullet:true, after:40});
+    }).join("");
+  }
+  function jobHead(title, meta){
+    var out = dxPara(dxRun(title, {pt:11.5, bold:true, font:font, rtl:rtl}),
+      {rtl:rtl, before:120, after:20, keepNext:true});
+    if(meta) out += dxPara(dxRun(meta, {pt:10, color:"555555", font:font, rtl:rtl}),
+      {rtl:rtl, after:60, keepNext:true});
+    return out;
+  }
+
+  var exp = state.exp.filter(function(x){ return x.title || x.company || x.duties; })
+    .map(function(x){
+      var period = [x.from, x.to || (x.from ? l.present : "")].filter(Boolean).join(" – ");
+      var meta = [x.company, period].filter(Boolean).join(" · ");
+      return jobHead(x.title, meta) + bullets(lines(x.duties));
+    }).join("");
+  var edu = state.edu.filter(function(x){ return x.degree || x.school; })
+    .map(function(x){
+      var meta = [x.school, x.year, x.note].filter(Boolean).join(" · ");
+      return jobHead(x.degree, meta);
+    }).join("");
+
+  body += section(l.summary, state.summary
+    ? dxPara(dxRun(state.summary, {pt:11, font:font, rtl:rtl}), {rtl:rtl, after:80}) : "");
+  body += section(l.experience, exp);
+  body += section(l.education, edu);
+  body += section(l.skills, bullets(lines(state.skills)));
+  body += section(l.languages, bullets(lines(state.langs)));
+  body += section(l.extra, bullets(lines(state.extra)));
+
+  var documentXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"' +
+    ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"' +
+    ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"' +
+    ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"' +
+    ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+    "<w:body>" + body +
+    "<w:sectPr>" +
+    '<w:pgSz w:w="11906" w:h="16838"/>' +
+    '<w:pgMar w:top="1020" w:right="1134" w:bottom="1020" w:left="1134"' +
+    ' w:header="720" w:footer="720" w:gutter="0"/>' +
+    '<w:cols w:space="720"/><w:docGrid w:linePitch="360"/>' +
+    "</w:sectPr></w:body></w:document>";
+
+  var stylesXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    "<w:docDefaults><w:rPrDefault><w:rPr>" +
+    '<w:rFonts w:ascii="' + font + '" w:hAnsi="' + font + '" w:cs="' + font + '"/>' +
+    '<w:sz w:val="22"/><w:szCs w:val="22"/>' +
+    '<w:lang w:val="' + (rtl ? "ar-EG" : "en-US") + '" w:bidi="ar-EG"/>' +
+    "</w:rPr></w:rPrDefault><w:pPrDefault/></w:docDefaults>" +
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal">' +
+    '<w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>';
+
+  var numberingXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    '<w:abstractNum w:abstractNumId="0">' +
+    '<w:multiLevelType w:val="singleLevel"/>' +
+    '<w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/>' +
+    '<w:lvlText w:val="•"/><w:lvlJc w:val="left"/>' +
+    '<w:pPr><w:ind w:left="360" w:hanging="180"/></w:pPr>' +
+    '<w:rPr><w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/></w:rPr>' +
+    "</w:lvl></w:abstractNum>" +
+    '<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>';
+
+  var docRels =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '<Relationship Id="rIdNumbering" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>' +
+    (photo ? '<Relationship Id="rIdPhoto" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/photo.' + photo.ext + '"/>' : "") +
+    "</Relationships>";
+
+  var contentTypes =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    (photo ? '<Default Extension="' + photo.ext + '" ContentType="image/' + photo.ext + '"/>' : "") +
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+    '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+    '<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>' +
+    "</Types>";
+
+  var rootRels =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+    "</Relationships>";
+
+  var files = [
+    {name:"[Content_Types].xml", data:contentTypes},
+    {name:"_rels/.rels", data:rootRels},
+    {name:"word/document.xml", data:documentXml},
+    {name:"word/styles.xml", data:stylesXml},
+    {name:"word/numbering.xml", data:numberingXml},
+    {name:"word/_rels/document.xml.rels", data:docRels}
+  ];
+  if(photo) files.push({name:"word/media/photo." + photo.ext, data:photo.bytes});
+  return zipStore(files);
+}
+/*DOCX_END*/
+
+/* Slice a tall canvas into A4 pages, preferring a blank row near each
+   page boundary so text lines are not cut in half.
+   isBlankRow(y) -> bool. Returns [{y, h}] in canvas pixels. */
+function pdfPageSlices(width, height, isBlankRow){
+  var pageH = Math.floor(width * 297 / 210);
+  var slices = [], y = 0;
+  while(height - y > pageH){
+    var cut = y + pageH;
+    if(isBlankRow){
+      var limit = Math.max(y + Math.floor(pageH * 0.82), cut - Math.floor(pageH * 0.18));
+      for(var yy = cut; yy > limit; yy--){
+        if(isBlankRow(yy)){ cut = yy; break; }
+      }
+    }
+    slices.push({y:y, h:cut - y});
+    y = cut;
+  }
+  slices.push({y:y, h:height - y});
+  return slices;
+}
+
+function downloadBlob(blob, filename){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+}
+function cvFilename(ext){
+  var base = state.name ? state.name.replace(/[\\/:*?"<>|]/g, "").trim() : "";
+  return (base || "CV") + "." + ext;
+}
+
+$("dlWord").addEventListener("click", function(){
+  try{
+    downloadBlob(buildDocxBlob(), cvFilename("docx"));
+  }catch(e){
+    $("activateMsg").textContent = "حصلت مشكلة في تجهيز ملف Word. جرّب تاني، ولو استمرت كلّمنا واتساب.";
     $("activateMsg").className = "msg err";
   }
 });
-$("dlPdf").addEventListener("click", function(){ window.print(); });
 
-var WORD_TPL = {
-  clear:  {name:"color:#16324f", title:"color:#3d6391", contact:"color:#555", align:"",
-           sec:"color:#16324f;border-bottom:2pt solid #16324f;padding-bottom:3pt"},
-  classic:{name:"color:#1a1a1a;text-align:center", title:"color:#555;text-align:center",
-           contact:"color:#666;text-align:center", align:"text-align:center",
-           sec:"color:#1a1a1a;border-bottom:3pt double #a8842c;padding-bottom:3pt;letter-spacing:1pt;text-transform:uppercase"},
-  color:  {name:"color:#fff;background:#173f5f;padding:14pt 16pt 2pt", title:"color:#a8c6e0;background:#173f5f;padding:0 16pt",
-           contact:"color:#d7e5f2;background:#173f5f;padding:0 16pt 12pt", align:"",
-           sec:"color:#173f5f;background:#e3edf7;padding:5pt 10pt"}
-};
-function wordSection(title, inner, tpl){
-  if(!inner) return "";
-  return '<h2 style="font-size:14pt;margin:16pt 0 7pt;'+tpl.sec+'">'+esc(title)+"</h2>"+inner;
+var PDF_LIBS = [
+  "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+];
+var pdfLibsPromise = null;
+function loadPdfLibs(){
+  if(window.html2canvas && window.jspdf) return Promise.resolve();
+  if(pdfLibsPromise) return pdfLibsPromise;
+  pdfLibsPromise = PDF_LIBS.reduce(function(chain, src){
+    return chain.then(function(){
+      return new Promise(function(resolve, reject){
+        var s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = function(){ reject(new Error(src)); };
+        document.head.appendChild(s);
+      });
+    });
+  }, Promise.resolve());
+  pdfLibsPromise.catch(function(){ pdfLibsPromise = null; });
+  return pdfLibsPromise;
 }
-function buildWordDoc(){
-  var l = L();
-  var dir = state.lang === "ar" ? "rtl" : "ltr";
-  var tpl = WORD_TPL[state.template] || WORD_TPL.clear;
-  var font = state.template === "classic"
-    ? (state.lang === "ar" ? "'Traditional Arabic', Tahoma, serif" : "Georgia, 'Times New Roman', serif")
-    : (state.lang === "ar" ? "Tahoma, Arial, sans-serif" : "Arial, Helvetica, sans-serif");
-  var contactParts = [];
-  if(state.city) contactParts.push(esc(state.city));
-  [state.phone, state.email, state.link].forEach(function(v){
-    if(v) contactParts.push('<span dir="ltr">'+esc(v)+"</span>");
+
+function renderSheetCanvas(){
+  var stage = document.createElement("div");
+  stage.id = "pdfStage";
+  stage.style.cssText = "position:fixed;left:-10000px;top:0;width:794px;" +
+    "background:#fff;z-index:-1;";
+  var style = document.createElement("style");
+  style.textContent =
+    "#pdfStage #cvSheet{width:794px;max-width:794px;min-height:0;" +
+    "padding:40px 48px;font-size:15px;box-shadow:none;margin:0}" +
+    "#pdfStage .cv-name{font-size:32px}" +
+    "#pdfStage .cv-photo{width:104px;height:124px}" +
+    "#pdfStage #cvSheet.tpl-color .cv-head{margin:-40px -48px 20px;" +
+    "padding:30px 48px 22px}" +
+    "#pdfStage .watermark{display:none}";
+  var clone = $("cvSheet").cloneNode(true);
+  var wm = clone.querySelector(".watermark");
+  if(wm) wm.remove();
+  stage.appendChild(style);
+  stage.appendChild(clone);
+  document.body.appendChild(stage);
+  return window.html2canvas(clone, {
+    scale:2, backgroundColor:"#ffffff", useCORS:true,
+    windowWidth:1280, logging:false
+  }).then(function(canvas){
+    stage.remove();
+    return canvas;
+  }, function(err){
+    stage.remove();
+    throw err;
   });
-  var contact = contactParts.join(" &nbsp;·&nbsp; ");
-  var exp = state.exp.filter(function(x){return x.title||x.company||x.duties;}).map(function(x){
-    var period = [x.from, x.to || (x.from ? l.present : "")].filter(Boolean).join(" – ");
-    var meta = [x.company, period].filter(Boolean).join(" · ");
-    var duties = lines(x.duties);
-    return '<p style="margin:0 0 2pt"><b>'+esc(x.title)+"</b></p>"+
-      (meta ? '<p style="margin:0 0 3pt;color:#555;font-size:10pt">'+esc(meta)+"</p>" : "")+
-      (duties.length ? '<ul style="margin:0 0 10pt">'+duties.map(function(d){
-        return "<li>"+esc(d)+"</li>";}).join("")+"</ul>" : "");
-  }).join("");
-  var edu = state.edu.filter(function(x){return x.degree||x.school;}).map(function(x){
-    var meta = [x.school, x.year, x.note].filter(Boolean).join(" · ");
-    return '<p style="margin:0 0 2pt"><b>'+esc(x.degree)+"</b></p>"+
-      (meta ? '<p style="margin:0 0 8pt;color:#555;font-size:10pt">'+esc(meta)+"</p>" : "");
-  }).join("");
-  function listOf(s){
-    var items = lines(s);
-    return items.length ? '<ul style="margin:0 0 8pt">'+items.map(function(x){
-      return "<li>"+esc(x)+"</li>";}).join("")+"</ul>" : "";
-  }
-  var photo = state.photo ?
-    '<img src="'+state.photo+'" width="110" style="float:'+(dir==="rtl"?"left":"right")+'">' : "";
-  return '<html xmlns:o="urn:schemas-microsoft-com:office:office" '+
-    'xmlns:w="urn:schemas-microsoft-com:office:word" '+
-    'xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8">'+
-    "<title>"+esc(state.name || "CV")+"</title>"+
-    "<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->"+
-    "</head><body dir=\""+dir+"\" style=\"font-family:"+font+";font-size:11.5pt;line-height:1.55;color:#222;direction:"+dir+";text-align:"+(dir==="rtl"?"right":"left")+"\">"+
-    photo+
-    '<h1 style="font-size:24pt;margin:0;'+tpl.name+'">'+esc(state.name || l.yourName)+"</h1>"+
-    '<p style="font-size:13.5pt;font-weight:bold;margin:0;'+tpl.title+'">'+esc(state.title || l.yourTitle)+"</p>"+
-    (contact ? '<p style="font-size:10pt;margin:0 0 6pt;'+tpl.contact+'">'+contact+"</p>" : "")+
-    wordSection(l.summary, state.summary ? "<p>"+esc(state.summary)+"</p>" : "", tpl)+
-    wordSection(l.experience, exp, tpl)+
-    wordSection(l.education, edu, tpl)+
-    wordSection(l.skills, listOf(state.skills), tpl)+
-    wordSection(l.languages, listOf(state.langs), tpl)+
-    wordSection(l.extra, listOf(state.extra), tpl)+
-    "</body></html>";
 }
-$("dlWord").addEventListener("click", function(){
-  var blob = new Blob(["\ufeff" + buildWordDoc()], {type:"application/msword"});
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = (state.name ? state.name.replace(/[\\/:*?"<>|]/g,"").trim() : "CV") + ".doc";
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+
+function canvasToPdf(canvas){
+  var ctx = canvas.getContext("2d", {willReadFrequently:true});
+  function isBlankRow(y){
+    var row;
+    try{ row = ctx.getImageData(0, y, canvas.width, 1).data; }
+    catch(e){ return false; }
+    var step = 16, total = 0, white = 0;
+    for(var x = 0; x < canvas.width; x += step){
+      var i = x * 4;
+      total++;
+      if(row[i] > 245 && row[i + 1] > 245 && row[i + 2] > 245) white++;
+    }
+    return white / total > 0.995;
+  }
+  var slices = pdfPageSlices(canvas.width, canvas.height, isBlankRow);
+  var doc = new window.jspdf.jsPDF({unit:"mm", format:"a4", orientation:"portrait"});
+  slices.forEach(function(sl, idx){
+    var page = document.createElement("canvas");
+    page.width = canvas.width;
+    page.height = sl.h;
+    var pctx = page.getContext("2d");
+    pctx.fillStyle = "#ffffff";
+    pctx.fillRect(0, 0, page.width, page.height);
+    pctx.drawImage(canvas, 0, sl.y, canvas.width, sl.h, 0, 0, canvas.width, sl.h);
+    if(idx > 0) doc.addPage();
+    doc.addImage(page.toDataURL("image/jpeg", 0.95), "JPEG",
+      0, 0, 210, 210 * sl.h / canvas.width);
+  });
+  return doc.output("blob");
+}
+
+$("dlPdf").addEventListener("click", function(){
+  var btn = $("dlPdf");
+  var label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "بيجهّز الـPDF…";
+  loadPdfLibs()
+    .then(renderSheetCanvas)
+    .then(function(canvas){ downloadBlob(canvasToPdf(canvas), cvFilename("pdf")); })
+    .catch(function(){
+      $("activateMsg").textContent =
+        "التحميل المباشر ما اشتغلش (ممكن النت قطع). جرّب تاني، أو استخدم رابط «حفظ PDF نصي عبر الطباعة» اللي تحت الأزرار.";
+      $("activateMsg").className = "msg err";
+    })
+    .then(function(){
+      btn.disabled = false;
+      btn.textContent = label;
+    });
 });
+$("dlPdfPrint").addEventListener("click", function(){ window.print(); });
 
 var demoLang = "ar";
 function setDemoLang(lang){
@@ -1040,7 +1433,7 @@ if(!state.sample){
 }
 if(state.sample && state.sample !== state.lang) applySample(state.lang);
 syncFormFromState();
-if(state.activated) showDownloads();
+if(isActivated()) showDownloads();
 render();
 </script>
 </body>
