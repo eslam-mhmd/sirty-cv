@@ -61,6 +61,18 @@ section.block p.sub{color:var(--muted);margin:0 0 22px}
 .tpl-thumb.center{text-align:center}
 .tpl-thumb .side{float:inline-start;width:34%;background:var(--green);color:#fff;height:100%;padding:10px;margin:-14px 0 -14px -14px}
 .tpl-thumb .side .bar{background:#3d7a58}
+.demo-img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.demo-wrap{position:relative}
+.demo-zoom{position:absolute;inset-inline-end:10px;bottom:10px;background:rgba(15,66,41,.88);color:#fff;
+  border-radius:16px;padding:3px 12px;font-size:13px;font-weight:700;pointer-events:none}
+.demo-toggle{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.builder-demo{margin-top:10px}
+.builder-demo .demo-img{max-width:340px;margin:0 auto}
+.lightbox{display:none;position:fixed;inset:0;z-index:60;background:rgba(20,26,22,.92);overflow:auto;padding:18px}
+.lightbox.open{display:block}
+.lightbox img{display:block;width:100%;max-width:880px;height:auto;margin:0 auto;background:#fff}
+.lightbox-close{position:sticky;top:0;float:inline-end;background:#fff;color:var(--green-dark);border:0;
+  border-radius:8px;padding:9px 18px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;margin-bottom:12px}
 details.faq{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:10px}
 details.faq summary{font-weight:700;cursor:pointer;font-size:17px}
 details.faq p{margin:8px 0 2px;color:#39423c}
@@ -85,6 +97,7 @@ footer.site{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut
 .form-col,.preview-col,.field{min-width:0}
 .field input,.field textarea,.field select{min-width:0}
 input[dir="ltr"]{text-align:left;unicode-bidi:isolate}
+body[data-lang="en"] .form-col input,body[data-lang="en"] .form-col textarea{direction:ltr;text-align:left}
 fieldset.item{border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 14px;background:#fff}
 fieldset.item legend{font-weight:800;color:var(--green);padding:0 6px}
 .remove-item{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;padding:0}
@@ -100,19 +113,17 @@ fieldset.item legend{font-weight:800;color:var(--green);padding:0 6px}
 
 /* preview sheet */
 .preview-col{position:sticky;top:14px;min-width:0}
-.sheet-viewport{overflow:hidden;width:100%}
-.sheet-scale{width:794px;direction:ltr;transform-origin:top left}
-#cvSheet{position:relative;background:#fff;width:794px;min-height:1123px;padding:52px 56px;
+#cvSheet{position:relative;background:#fff;width:100%;max-width:794px;margin:0 auto;min-height:420px;padding:34px 30px;
   box-shadow:0 2px 14px rgba(30,35,30,.14);color:#222;font-size:15px;line-height:1.65;overflow:hidden}
 #cvSheet[dir="ltr"]{font-family:Arial,Helvetica,sans-serif}
 #cvSheet[dir="rtl"]{font-family:Tahoma,"Segoe UI",Arial,sans-serif}
 .watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5}
-.watermark span{font-size:120px;font-weight:800;color:rgba(180,85,45,.13);transform:rotate(-32deg);white-space:nowrap}
+.watermark span{font-size:clamp(54px,16vw,120px);font-weight:800;color:rgba(180,85,45,.13);transform:rotate(-32deg);white-space:nowrap}
 .cv-head{margin-bottom:18px}
 .cv-name{font-size:32px;font-weight:800;line-height:1.25;color:#14301f}
 .cv-title{font-size:18px;color:var(--green);font-weight:700;margin-top:2px}
 .cv-contact{font-size:13.5px;color:#555;margin-top:8px}
-.cv-contact span{margin-inline-end:14px;white-space:nowrap}
+.cv-contact span{margin-inline-end:14px;overflow-wrap:anywhere}
 .cv-contact span[dir="ltr"]{unicode-bidi:isolate;display:inline-block}
 .cv-photo{width:104px;height:124px;object-fit:cover;border:1px solid #ccc;float:inline-end;margin-inline-start:16px}
 .cv-sec{margin-top:20px}
@@ -169,6 +180,10 @@ ol.pay-steps li{margin-bottom:8px}
   .mobile-tabs{display:flex;position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0}
   .mobile-tabs .seg{width:100%}
   .mobile-tabs .seg button{flex:1;padding:11px}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  #cvSheet{padding:24px 18px;font-size:14.5px}
+  .cv-name{font-size:25px}
+  .cv-photo{width:82px;height:98px}
   body[data-mtab="form"] .preview-col{display:none}
   body[data-mtab="preview"] .form-col{display:none}
 }
@@ -179,9 +194,7 @@ ol.pay-steps li{margin-bottom:8px}
   #builder{padding:0}
   .builder-grid{display:block}
   .preview-col{position:static}
-  .sheet-viewport{overflow:visible}
-  .sheet-scale{transform:none !important;height:auto !important;width:auto}
-  #cvSheet{box-shadow:none;width:auto;min-height:auto;padding:36px 40px}
+  #cvSheet{box-shadow:none;width:auto;max-width:none;min-height:auto;padding:36px 40px}
   .watermark{display:none}
   @page{size:A4;margin:0}
 }
@@ -218,24 +231,12 @@ ol.pay-steps li{margin-bottom:8px}
       <a class="btn" href="#builder">ابدأ دلوقتي وعاين مجانًا</a>
       <p class="mini-note">الدفع بـ InstaPay بعد ما تعاين وتقتنع بالشكل.</p>
     </div>
-    <div aria-hidden="true">
-      <div class="tpl-thumb" style="height:430px;font-size:11px;padding:26px">
-        <div class="name" style="font-size:24px">أحمد محمود حسن</div>
-        <div style="color:#175c3a;font-weight:700;font-size:14px">محاسب مالي</div>
-        <div style="color:#666;margin:6px 0 14px">القاهرة &nbsp;·&nbsp; 0100 000 0000 &nbsp;·&nbsp; ahmed@mail.com</div>
-        <b style="color:#14301f">الملخص المهني</b>
-        <div class="bar"></div><div class="bar mid"></div>
-        <b style="color:#14301f;display:block;margin-top:14px">الخبرة العملية</b>
-        <div style="font-weight:700;margin-top:4px">محاسب — شركة النيل للتجارة</div>
-        <div class="bar"></div><div class="bar"></div><div class="bar short"></div>
-        <div style="font-weight:700;margin-top:10px">مساعد محاسب — مكتب الأمل</div>
-        <div class="bar"></div><div class="bar mid"></div>
-        <b style="color:#14301f;display:block;margin-top:14px">التعليم</b>
-        <div class="bar mid"></div>
-        <b style="color:#14301f;display:block;margin-top:14px">المهارات</b>
-        <div class="bar"></div><div class="bar short"></div>
+    <div>
+      <div class="demo-wrap">
+        <img class="demo-img" src="demo/clear-ar.webp" alt="ديمو الشكل النهائي لقالب الواضح ببيانات مثال" data-demo-open>
+        <span class="demo-zoom">اضغط للتكبير</span>
       </div>
-      <p class="mini-note" style="text-align:center">شكل تقريبي من قالب «الواضح» — جرّب بنفسك تحت ببياناتك.</p>
+      <p class="mini-note" style="text-align:center">ده الشكل النهائي لقالب «الواضح» ببيانات مثال — اضغط على الصورة وشوفها كبيرة.</p>
     </div>
   </div>
 </section>
@@ -256,20 +257,27 @@ ol.pay-steps li{margin-bottom:8px}
 <section class="block" id="templates">
   <div class="wrap">
     <h2>ثلاثة قوالب، من غير حيرة</h2>
-    <p class="sub">كل القوالب عمود واحد ومتوافقة مع أنظمة الفرز (ATS)، والاختلاف بينها في الشكل واللون بس. اضغط على أي قالب وهيتطبق في البنّاء تحت.</p>
+    <p class="sub">دي صور الشكل النهائي لكل قالب ببيانات مثال. اضغط على أي صورة عشان تشوفها كبيرة، وكل القوالب عمود واحد ومتوافقة مع أنظمة الفرز (ATS) والاختلاف بينها في الشكل واللون بس.</p>
+    <div class="demo-toggle">
+      <b>لغة الديمو:</b>
+      <div class="seg" role="group" aria-label="لغة صور الديمو">
+        <button type="button" id="demoAr" class="on">عربي</button>
+        <button type="button" id="demoEn">English</button>
+      </div>
+    </div>
     <div class="tpl-grid">
       <div class="tpl-card">
-        <div class="tpl-thumb"><div class="name">أحمد محمود</div><div class="bar short"></div><div class="bar"></div><div class="bar"></div><div class="bar mid"></div><div class="bar"></div><div class="bar short"></div></div>
+        <div class="demo-wrap"><img class="demo-img" src="demo/clear-ar.webp" data-demo-tpl="clear" data-demo-open loading="lazy" alt="ديمو الشكل النهائي لقالب الواضح ببيانات مثال"><span class="demo-zoom">اضغط للتكبير</span></div>
         <h3>الواضح</h3><p>ترتيب مباشر وعناوين واضحة. ينفع أغلب الوظائف في مصر والخليج.</p>
         <button class="btn ghost small" data-pick-tpl="clear">استخدم القالب ده</button>
       </div>
       <div class="tpl-card">
-        <div class="tpl-thumb"><div class="name">Ahmed Mahmoud</div><div class="bar short"></div><div class="bar"></div><div class="bar"></div><div class="bar mid"></div><div class="bar"></div><div class="bar short" style="margin-inline:auto"></div></div>
+        <div class="demo-wrap"><img class="demo-img" src="demo/classic-ar.webp" data-demo-tpl="classic" data-demo-open loading="lazy" alt="ديمو الشكل النهائي لقالب الرسمي ببيانات مثال"><span class="demo-zoom">اضغط للتكبير</span></div>
         <h3>الرسمي</h3><p>شكل كلاسيكي هادي، مناسب للجهات الرسمية والوظائف الإدارية الكبيرة.</p>
         <button class="btn ghost small" data-pick-tpl="classic">استخدم القالب ده</button>
       </div>
       <div class="tpl-card">
-        <div class="tpl-thumb"><div class="name" style="color:#175c3a">أحمد محمود</div><div style="color:#b4552d;font-weight:700">محاسب مالي</div><div style="border-bottom:3px solid #175c3a;margin:8px 0"></div><div class="bar"></div><div class="bar"></div><div style="background:#eef3ee;padding:3px 8px;font-weight:700;margin:8px 0 4px">الخبرة العملية</div><div class="bar"></div><div class="bar mid"></div></div>
+        <div class="demo-wrap"><img class="demo-img" src="demo/color-ar.webp" data-demo-tpl="color" data-demo-open loading="lazy" alt="ديمو الشكل النهائي لقالب الملوّن ببيانات مثال"><span class="demo-zoom">اضغط للتكبير</span></div>
         <h3>الملوّن</h3><p>نفس البنية الآمنة لأنظمة الفرز، بلون أخضر واضح في العناوين. شكله مميز من غير ما يكسر القراءة الآلية.</p>
         <button class="btn ghost small" data-pick-tpl="color">استخدم القالب ده</button>
       </div>
@@ -312,6 +320,14 @@ ol.pay-steps li{margin-bottom:8px}
               <option value="classic">الرسمي</option>
               <option value="color">الملوّن</option>
             </select>
+          </div>
+          <div class="builder-demo">
+            <div class="demo-wrap">
+              <img class="demo-img" id="builderDemo" src="demo/clear-ar.webp" data-demo-open
+                   alt="ديمو الشكل النهائي للقالب المختار ببيانات مثال">
+              <span class="demo-zoom">اضغط للتكبير</span>
+            </div>
+            <p class="mini-note" style="text-align:center">الشكل النهائي للقالب المختار ببيانات مثال.</p>
           </div>
           <div class="row2">
             <div class="field"><label for="fName">الاسم الكامل</label><input id="fName" autocomplete="name"></div>
@@ -365,12 +381,8 @@ ol.pay-steps li{margin-bottom:8px}
         </div>
       </div>
       <div class="preview-col">
-        <div class="sheet-viewport" id="sheetViewport">
-          <div class="sheet-scale" id="sheetScale">
-            <div id="cvSheet" dir="rtl"></div>
-          </div>
-        </div>
-        <p class="mini-note no-print" style="margin-top:10px">المعاينة بحجم A4 وبتتحدث وانت بتكتب. علامة «معاينة» بتتشال بعد التفعيل.</p>
+        <div id="cvSheet" dir="rtl"></div>
+        <p class="mini-note no-print" style="margin-top:10px">المعاينة بعرض شاشتك وبتتحدث وانت بتكتب، والشكل النهائي بحجم A4 بيطلع في التحميل. علامة «معاينة» بتتشال بعد التفعيل.</p>
       </div>
     </div>
   </div>
@@ -437,6 +449,10 @@ ol.pay-steps li{margin-bottom:8px}
 <footer class="site">
   <div class="wrap">سيرتي — سيرة ذاتية عربي وإنجليزي بـ100 جنيه. الدفع InstaPay على <span dir="ltr">01069160401</span>، والتعديلات 7 أيام بعد الدفع.</div>
 </footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="صورة الديمو بحجم كبير">
+  <button type="button" class="lightbox-close" id="lightboxClose">اقفل ✕</button>
+  <img id="lightboxImg" alt="ديمو الشكل النهائي بحجم كبير">
+</div>
 <script>
 "use strict";
 var ACTIVATION_CODE = "SRT-7K4M9";
@@ -678,7 +694,7 @@ function render(){
     sectionHtml(l.extra, extraHtml());
   sheet.innerHTML = wm + body;
   updateReadiness();
-  fitSheet();
+  updateBuilderDemo();
   updateWa();
   save();
 }
@@ -698,18 +714,6 @@ function updateReadiness(){
     return '<li class="'+(it[0] ? "done" : "")+'">'+esc(it[1])+"</li>";
   }).join("");
 }
-function fitSheet(){
-  var viewport = $("sheetViewport");
-  var scaleBox = $("sheetScale");
-  var sheet = $("cvSheet");
-  if(!viewport || !scaleBox || !sheet) return;
-  var w = viewport.clientWidth;
-  if(!w) return; /* hidden on mobile form tab; refit when tab opens */
-  var s = Math.min(1, w / 794);
-  scaleBox.style.transform = "scale(" + s + ")";
-  scaleBox.style.height = (sheet.offsetHeight * s) + "px";
-}
-
 function updateWa(){
   $("orderCode").textContent = state.orderCode;
   var name = state.name || "—";
@@ -720,6 +724,11 @@ function updateWa(){
 </script>
 <script>
 "use strict";
+function updateBuilderDemo(){
+  var img = $("builderDemo");
+  if(img) img.src = "demo/" + state.template + "-" + state.lang + ".webp";
+  document.body.setAttribute("data-lang", state.lang);
+}
 function syncFormFromState(){
   $("fTemplate").value = state.template;
   $("fName").value = state.name; $("fTitle").value = state.title;
@@ -874,11 +883,7 @@ $("mtabForm").addEventListener("click", function(){
 $("mtabPreview").addEventListener("click", function(){
   document.body.setAttribute("data-mtab","preview");
   $("mtabPreview").className = "on"; $("mtabForm").className = "";
-  requestAnimationFrame(fitSheet);
 });
-window.addEventListener("resize", fitSheet);
-window.addEventListener("orientationchange", function(){ setTimeout(fitSheet, 60); });
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitSheet);
 
 $("copyNumber").addEventListener("click", function(){
   function done(){ $("copyMsg").textContent = "اتنسخ"; $("copyMsg").className = "msg ok"; }
@@ -975,6 +980,34 @@ $("dlWord").addEventListener("click", function(){
   document.body.appendChild(a);
   a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+});
+
+var demoLang = "ar";
+function setDemoLang(lang){
+  demoLang = lang;
+  $("demoAr").className = lang === "ar" ? "on" : "";
+  $("demoEn").className = lang === "en" ? "on" : "";
+  document.querySelectorAll("[data-demo-tpl]").forEach(function(img){
+    img.src = "demo/" + img.getAttribute("data-demo-tpl") + "-" + lang + ".webp";
+  });
+}
+$("demoAr").addEventListener("click", function(){ setDemoLang("ar"); });
+$("demoEn").addEventListener("click", function(){ setDemoLang("en"); });
+document.addEventListener("click", function(e){
+  var t = e.target;
+  if(t.hasAttribute && t.hasAttribute("data-demo-open")){
+    $("lightboxImg").src = t.src;
+    $("lightbox").className = "lightbox open";
+  }
+});
+$("lightboxClose").addEventListener("click", function(){
+  $("lightbox").className = "lightbox";
+});
+$("lightbox").addEventListener("click", function(e){
+  if(e.target === $("lightbox")) $("lightbox").className = "lightbox";
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") $("lightbox").className = "lightbox";
 });
 
 if(!state.sample){

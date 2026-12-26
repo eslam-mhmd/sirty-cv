@@ -1,22 +1,79 @@
 #!/usr/bin/env python3
-"""Deploy Sirty (index.html) as a Cloudflare Worker named `sirty`.
+"""Deploy Sirty (index.html + demo/*.webp) as a Cloudflare Worker named `sirty`.
 
-The whole site is one static HTML file; the worker just serves it.
-Uses the Muse Cloudflare connector CLI. No secrets in this file.
+The page is one static HTML file embedded in the worker. The six template
+demo images live in a Workers KV namespace (`sirty-demo`) and are served
+under /demo/ — embedding them in the worker code would exceed the
+connector CLI's argument-size limit. Uses the Muse Cloudflare connector
+CLI. No secrets in this file.
 """
+import base64
 import json
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 WORKER_NAME = "sirty"
+KV_TITLE = "sirty-demo"
 
 
-def main():
+def execute(code):
+    out = subprocess.run(
+        ["/opt/hatch/bin/cloudflare", "execute", "--arguments-json",
+         json.dumps({"code": code})],
+        capture_output=True, text=True, timeout=300,
+    )
+    if out.returncode != 0:
+        print(out.stdout[-1500:])
+        print(out.stderr[-1500:])
+        raise SystemExit("cloudflare execute failed")
+    envelope = json.loads(out.stdout)
+    return json.loads(envelope["content"][0]["text"])
+
+
+def ensure_namespace():
+    code = f"""async () => {{
+      const list = await cloudflare.request({{ method: "GET",
+        path: `/accounts/${{accountId}}/storage/kv/namespaces` }});
+      const found = (list.result || []).find(n => n.title === "{KV_TITLE}");
+      if (found) return {{ id: found.id, created: false }};
+      const made = await cloudflare.request({{ method: "POST",
+        path: `/accounts/${{accountId}}/storage/kv/namespaces`,
+        body: {{ title: "{KV_TITLE}" }} }});
+      return {{ id: made.result.id, created: true }};
+    }}"""
+    result = execute(code)
+    print("kv namespace:", result)
+    return result["id"]
+
+
+def upload_demo_images(namespace_id):
+    for f in sorted((ROOT / "demo").glob("*.webp")):
+        b64 = base64.b64encode(f.read_bytes()).decode()
+        code = f"""async () => {{
+          const bytes = Uint8Array.from(atob({json.dumps(b64)}), c => c.charCodeAt(0));
+          const up = await cloudflare.request({{ method: "PUT",
+            path: `/accounts/${{accountId}}/storage/kv/namespaces/{namespace_id}/values/{f.name}`,
+            body: bytes, contentType: "image/webp" }});
+          return {{ key: "{f.name}", success: up.success, bytes: bytes.length }};
+        }}"""
+        print("kv put:", execute(code))
+
+
+def upload_worker(namespace_id):
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     worker = (
         "const HTML = " + json.dumps(html, ensure_ascii=False) + ";\n"
-        "export default { async fetch() {\n"
+        "export default { async fetch(request, env) {\n"
+        "  const path = new URL(request.url).pathname;\n"
+        "  if (path.startsWith('/demo/')) {\n"
+        "    const img = await env.DEMO.get(path.slice(6), { type: 'arrayBuffer' });\n"
+        "    if (!img) return new Response('not found', { status: 404 });\n"
+        "    return new Response(img, { headers: {\n"
+        "      'content-type': 'image/webp',\n"
+        "      'cache-control': 'public, max-age=86400'\n"
+        "    }});\n"
+        "  }\n"
         "  return new Response(HTML, { headers: {\n"
         "    'content-type': 'text/html; charset=utf-8',\n"
         "    'cache-control': 'public, max-age=300'\n"
@@ -24,7 +81,9 @@ def main():
         "}};\n"
     )
     code = f"""async () => {{
-      const metadata = {{ main_module: "worker.js", compatibility_date: "2026-12-01" }};
+      const metadata = {{ main_module: "worker.js", compatibility_date: "2026-12-01",
+        bindings: [{{ type: "kv_namespace", name: "DEMO",
+                      namespace_id: "{namespace_id}" }}] }};
       const form = new FormData();
       form.append("metadata", new Blob([JSON.stringify(metadata)], {{ type: "application/json" }}));
       form.append("worker.js", new Blob([{json.dumps(worker)}], {{ type: "application/javascript+module" }}), "worker.js");
@@ -36,15 +95,13 @@ def main():
       return {{ uploaded: up.success, id: up.result && up.result.id,
                 subdomain_enabled: sub.success, bytes: {len(worker)} }};
     }}"""
-    out = subprocess.run(
-        ["/opt/hatch/bin/cloudflare", "execute", "--arguments-json",
-         json.dumps({"code": code})],
-        capture_output=True, text=True, timeout=300,
-    )
-    print(out.stdout[-1500:])
-    if out.returncode != 0:
-        print(out.stderr[-1500:])
-        raise SystemExit("deploy failed")
+    print("worker:", execute(code))
+
+
+def main():
+    namespace_id = ensure_namespace()
+    upload_demo_images(namespace_id)
+    upload_worker(namespace_id)
 
 
 if __name__ == "__main__":
