@@ -63,8 +63,7 @@ section.block p.sub{color:var(--muted);margin:0 0 22px}
 .tpl-thumb .side .bar{background:#3d7a58}
 .demo-img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff;cursor:zoom-in}
 .demo-wrap{position:relative}
-.demo-zoom{position:absolute;inset-inline-end:10px;bottom:10px;background:rgba(15,66,41,.88);color:#fff;
-  border-radius:16px;padding:3px 12px;font-size:13px;font-weight:700;pointer-events:none}
+.demo-zoom{display:block;text-align:center;color:var(--green);font-size:13.5px;font-weight:700;margin-top:7px;pointer-events:none}
 .demo-toggle{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .builder-demo{margin-top:10px}
 .builder-demo .demo-img{max-width:340px;margin:0 auto}
@@ -116,9 +115,13 @@ fieldset.item legend{font-weight:800;color:var(--green);padding:0 6px}
 #cvSheet{position:relative;background:#fff;width:100%;max-width:794px;margin:0 auto;min-height:420px;padding:34px 30px;
   box-shadow:0 2px 14px rgba(30,35,30,.14);color:#222;font-size:15px;line-height:1.65;overflow:hidden}
 #cvSheet[dir="ltr"]{font-family:Arial,Helvetica,sans-serif}
-#cvSheet[dir="rtl"]{font-family:Tahoma,"Segoe UI",Arial,sans-serif}
-.watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5}
-.watermark span{font-size:clamp(54px,16vw,120px);font-weight:800;color:rgba(180,85,45,.13);transform:rotate(-32deg);white-space:nowrap}
+#cvSheet[dir="rtl"]{font-family:Tahoma,"Segoe UI",Arial,sans-serif;text-align:right;direction:rtl}
+#cvSheet[dir="ltr"]{text-align:left;direction:ltr}
+#cvSheet .cv-head,#cvSheet .cv-sec,#cvSheet .cv-job,#cvSheet .cv-plain{text-align:start}
+#cvSheet .cv-job ul{text-align:start}
+#cvSheet.tpl-classic .cv-head{text-align:center}
+.watermark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-around;overflow:hidden;pointer-events:none;z-index:5}
+.watermark span{font-size:clamp(38px,10vw,72px);font-weight:800;color:rgba(180,85,45,.30);transform:rotate(-24deg);white-space:nowrap;letter-spacing:1px;line-height:1}
 .cv-head{margin-bottom:18px}
 .cv-name{font-size:32px;font-weight:800;line-height:1.25;color:#14301f}
 .cv-title{font-size:18px;color:var(--green);font-weight:700;margin-top:2px}
@@ -136,18 +139,23 @@ fieldset.item legend{font-weight:800;color:var(--green);padding:0 6px}
 .cv-tags{display:flex;flex-wrap:wrap;gap:7px}
 .cv-tags span{background:#eef3ee;border:1px solid #cfdccf;border-radius:16px;padding:3px 13px;font-size:13.5px}
 .cv-plain{white-space:pre-line}
-#cvSheet.tpl-classic{font-family:Georgia,"Times New Roman",serif}
+#cvSheet.tpl-clear .cv-name{color:#16324f}
+#cvSheet.tpl-clear .cv-title{color:#3d6391}
+#cvSheet.tpl-clear .cv-sec h4{color:#16324f;border-bottom:2.5px solid #16324f}
+#cvSheet.tpl-classic{font-family:Georgia,"Times New Roman",serif;color:#1a1a1a}
 #cvSheet.tpl-classic[dir="rtl"]{font-family:"Traditional Arabic",Tahoma,serif}
-#cvSheet.tpl-classic .cv-sec h4{border-bottom:1px solid #999;letter-spacing:.4px}
-#cvSheet.tpl-classic .cv-tags span{background:none;border:0;padding:2px 6px}
-#cvSheet.tpl-ats .cv-name{font-size:26px;color:#111}
-#cvSheet.tpl-ats .cv-title{color:#333}
-#cvSheet.tpl-ats .cv-sec h4{border-bottom:1px solid #111;color:#111;text-transform:uppercase;font-size:14.5px}
-#cvSheet.tpl-ats .cv-tags span{background:none;border:0;padding:2px 4px}
-#cvSheet.tpl-color .cv-name{color:var(--green)}
-#cvSheet.tpl-color .cv-title{color:var(--accent)}
-#cvSheet.tpl-color .cv-sec h4{background:#eef3ee;border-bottom:0;padding:5px 10px;border-inline-start:4px solid var(--green)}
-#cvSheet.tpl-color .cv-head{border-bottom:3px solid var(--green);padding-bottom:14px}
+#cvSheet.tpl-classic .cv-head{text-align:center;border-bottom:3px double #a8842c;padding-bottom:14px}
+#cvSheet.tpl-classic .cv-name{color:#1a1a1a;letter-spacing:.5px}
+#cvSheet.tpl-classic .cv-title{color:#555;font-weight:600}
+#cvSheet.tpl-classic .cv-contact{color:#666}
+#cvSheet.tpl-classic .cv-sec h4{color:#1a1a1a;border-bottom:3px double #a8842c;letter-spacing:1.2px;text-transform:uppercase;font-size:15px}
+#cvSheet.tpl-color .cv-head{background:#173f5f;margin:-34px -30px 20px;padding:28px 30px 20px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+#cvSheet.tpl-color .cv-name{color:#fff}
+#cvSheet.tpl-color .cv-title{color:#a8c6e0}
+#cvSheet.tpl-color .cv-contact{color:#d7e5f2}
+#cvSheet.tpl-color .cv-sec h4{background:#e3edf7;color:#173f5f;border-bottom:0;padding:6px 12px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
 .readiness{background:#f1ebdb;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:18px}
 .readiness h4{margin:0 0 8px;font-size:16px;color:var(--green-dark)}
 .readiness ul{list-style:none;margin:0;padding:0;font-size:14.5px}
@@ -182,6 +190,7 @@ ol.pay-steps li{margin-bottom:8px}
   .mobile-tabs .seg button{flex:1;padding:11px}
   .row2{grid-template-columns:minmax(0,1fr)}
   #cvSheet{padding:24px 18px;font-size:14.5px}
+  #cvSheet.tpl-color .cv-head{margin:-24px -18px 18px;padding:22px 18px 16px}
   .cv-name{font-size:25px}
   .cv-photo{width:82px;height:98px}
   body[data-mtab="form"] .preview-col{display:none}
@@ -195,6 +204,7 @@ ol.pay-steps li{margin-bottom:8px}
   .builder-grid{display:block}
   .preview-col{position:static}
   #cvSheet{box-shadow:none;width:auto;max-width:none;min-height:auto;padding:36px 40px}
+  #cvSheet.tpl-color .cv-head{margin:-36px -40px 20px;padding:30px 40px 20px}
   .watermark{display:none}
   @page{size:A4;margin:0}
 }
@@ -233,7 +243,7 @@ ol.pay-steps li{margin-bottom:8px}
     </div>
     <div>
       <div class="demo-wrap">
-        <img class="demo-img" src="demo/clear-ar.webp" alt="ديمو الشكل النهائي لقالب الواضح ببيانات مثال" data-demo-open>
+        <img class="demo-img" src="demo/clear-ar.webp?v=4" alt="ديمو الشكل النهائي لقالب الواضح ببيانات مثال" data-demo-open>
         <span class="demo-zoom">اضغط للتكبير</span>
       </div>
       <p class="mini-note" style="text-align:center">ده الشكل النهائي لقالب «الواضح» ببيانات مثال — اضغط على الصورة وشوفها كبيرة.</p>
@@ -267,18 +277,18 @@ ol.pay-steps li{margin-bottom:8px}
     </div>
     <div class="tpl-grid">
       <div class="tpl-card">
-        <div class="demo-wrap"><img class="demo-img" src="demo/clear-ar.webp" data-demo-tpl="clear" data-demo-open loading="lazy" alt="ديمو الشكل النهائي لقالب الواضح ببيانات مثال"><span class="demo-zoom">اضغط للتكبير</span></div>
-        <h3>الواضح</h3><p>ترتيب مباشر وعناوين واضحة. ينفع أغلب الوظائف في مصر والخليج.</p>
+        <div class="demo-wrap"><img class="demo-img" src="demo/clear-ar.webp?v=4" data-demo-tpl="clear" data-demo-open loading="lazy" alt="ديمو الشكل النهائي لقالب الواضح ببيانات مثال"><span class="demo-zoom">اضغط للتكبير</span></div>
+        <h3>الواضح — عصري بسيط</h3><p>الأسلوب العصري الأكثر طلبًا: كحلي هادي وعناوين بخط رفيع. ينفع أغلب الوظائف في مصر والخليج.</p>
         <button class="btn ghost small" data-pick-tpl="clear">استخدم القالب ده</button>
       </div>
       <div class="tpl-card">
-        <div class="demo-wrap"><img class="demo-img" src="demo/classic-ar.webp" data-demo-tpl="classic" data-demo-open loading="lazy" alt="ديمو الشكل النهائي لقالب الرسمي ببيانات مثال"><span class="demo-zoom">اضغط للتكبير</span></div>
-        <h3>الرسمي</h3><p>شكل كلاسيكي هادي، مناسب للجهات الرسمية والوظائف الإدارية الكبيرة.</p>
+        <div class="demo-wrap"><img class="demo-img" src="demo/classic-ar.webp?v=4" data-demo-tpl="classic" data-demo-open loading="lazy" alt="ديمو الشكل النهائي لقالب الرسمي ببيانات مثال"><span class="demo-zoom">اضغط للتكبير</span></div>
+        <h3>الرسمي — كلاسيكي</h3><p>الأسلوب الكلاسيكي الزمني: اسم في المنتصف وخط مزدوج دهبي وخط مذيّل. للجهات الرسمية والإدارية.</p>
         <button class="btn ghost small" data-pick-tpl="classic">استخدم القالب ده</button>
       </div>
       <div class="tpl-card">
-        <div class="demo-wrap"><img class="demo-img" src="demo/color-ar.webp" data-demo-tpl="color" data-demo-open loading="lazy" alt="ديمو الشكل النهائي لقالب الملوّن ببيانات مثال"><span class="demo-zoom">اضغط للتكبير</span></div>
-        <h3>الملوّن</h3><p>نفس البنية الآمنة لأنظمة الفرز، بلون أخضر واضح في العناوين. شكله مميز من غير ما يكسر القراءة الآلية.</p>
+        <div class="demo-wrap"><img class="demo-img" src="demo/color-ar.webp?v=4" data-demo-tpl="color" data-demo-open loading="lazy" alt="ديمو الشكل النهائي لقالب الملوّن ببيانات مثال"><span class="demo-zoom">اضغط للتكبير</span></div>
+        <h3>الملوّن — بانر</h3><p>شريط علوي كحلي غامق فيه الاسم، ونفس البنية الآمنة لأنظمة الفرز. مميز من غير ما يكسر القراءة الآلية.</p>
         <button class="btn ghost small" data-pick-tpl="color">استخدم القالب ده</button>
       </div>
     </div>
@@ -323,7 +333,7 @@ ol.pay-steps li{margin-bottom:8px}
           </div>
           <div class="builder-demo">
             <div class="demo-wrap">
-              <img class="demo-img" id="builderDemo" src="demo/clear-ar.webp" data-demo-open
+              <img class="demo-img" id="builderDemo" src="demo/clear-ar.webp?v=4" data-demo-open
                    alt="ديمو الشكل النهائي للقالب المختار ببيانات مثال">
               <span class="demo-zoom">اضغط للتكبير</span>
             </div>
@@ -682,9 +692,11 @@ function render(){
   var l = L();
   var sheet = $("cvSheet");
   sheet.dir = state.lang === "ar" ? "rtl" : "ltr";
-  sheet.className = state.template === "clear" ? "" : "tpl-" + state.template;
+  sheet.className = "tpl-" + state.template;
   var wm = state.activated ? "" :
-    '<div class="watermark"><span>'+esc(l.watermark)+"</span></div>";
+    '<div class="watermark" aria-hidden="true">' +
+    "<span>معاينة • Preview</span><span>معاينة • Preview</span>" +
+    "<span>معاينة • Preview</span><span>معاينة • Preview</span></div>";
   var body = '<div class="cv-head">'+headHtml()+"</div>"+
     sectionHtml(l.summary, state.summary ? '<div class="cv-plain">'+esc(state.summary)+"</div>" : "")+
     sectionHtml(l.experience, expHtml())+
@@ -726,7 +738,7 @@ function updateWa(){
 "use strict";
 function updateBuilderDemo(){
   var img = $("builderDemo");
-  if(img) img.src = "demo/" + state.template + "-" + state.lang + ".webp";
+  if(img) img.src = "demo/" + state.template + "-" + state.lang + ".webp?v=4";
   document.body.setAttribute("data-lang", state.lang);
 }
 function syncFormFromState(){
@@ -918,15 +930,27 @@ $("activateBtn").addEventListener("click", function(){
 });
 $("dlPdf").addEventListener("click", function(){ window.print(); });
 
-function wordSection(title, inner){
+var WORD_TPL = {
+  clear:  {name:"color:#16324f", title:"color:#3d6391", contact:"color:#555", align:"",
+           sec:"color:#16324f;border-bottom:2pt solid #16324f;padding-bottom:3pt"},
+  classic:{name:"color:#1a1a1a;text-align:center", title:"color:#555;text-align:center",
+           contact:"color:#666;text-align:center", align:"text-align:center",
+           sec:"color:#1a1a1a;border-bottom:3pt double #a8842c;padding-bottom:3pt;letter-spacing:1pt;text-transform:uppercase"},
+  color:  {name:"color:#fff;background:#173f5f;padding:14pt 16pt 2pt", title:"color:#a8c6e0;background:#173f5f;padding:0 16pt",
+           contact:"color:#d7e5f2;background:#173f5f;padding:0 16pt 12pt", align:"",
+           sec:"color:#173f5f;background:#e3edf7;padding:5pt 10pt"}
+};
+function wordSection(title, inner, tpl){
   if(!inner) return "";
-  return '<h2 style="font-size:14pt;color:#14301f;border-bottom:1.5pt solid #175c3a;padding-bottom:3pt;margin:16pt 0 7pt">'+
-    esc(title)+"</h2>"+inner;
+  return '<h2 style="font-size:14pt;margin:16pt 0 7pt;'+tpl.sec+'">'+esc(title)+"</h2>"+inner;
 }
 function buildWordDoc(){
   var l = L();
   var dir = state.lang === "ar" ? "rtl" : "ltr";
-  var font = state.lang === "ar" ? "Tahoma, Arial, sans-serif" : "Arial, Helvetica, sans-serif";
+  var tpl = WORD_TPL[state.template] || WORD_TPL.clear;
+  var font = state.template === "classic"
+    ? (state.lang === "ar" ? "'Traditional Arabic', Tahoma, serif" : "Georgia, 'Times New Roman', serif")
+    : (state.lang === "ar" ? "Tahoma, Arial, sans-serif" : "Arial, Helvetica, sans-serif");
   var contactParts = [];
   if(state.city) contactParts.push(esc(state.city));
   [state.phone, state.email, state.link].forEach(function(v){
@@ -959,17 +983,17 @@ function buildWordDoc(){
     'xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8">'+
     "<title>"+esc(state.name || "CV")+"</title>"+
     "<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->"+
-    "</head><body dir=\""+dir+"\" style=\"font-family:"+font+";font-size:11.5pt;line-height:1.55;color:#222\">"+
+    "</head><body dir=\""+dir+"\" style=\"font-family:"+font+";font-size:11.5pt;line-height:1.55;color:#222;direction:"+dir+";text-align:"+(dir==="rtl"?"right":"left")+"\">"+
     photo+
-    '<h1 style="font-size:24pt;color:#14301f;margin:0 0 2pt">'+esc(state.name || l.yourName)+"</h1>"+
-    '<p style="font-size:13.5pt;color:#175c3a;font-weight:bold;margin:0 0 5pt">'+esc(state.title || l.yourTitle)+"</p>"+
-    (contact ? '<p style="font-size:10pt;color:#555;margin:0 0 6pt">'+contact+"</p>" : "")+
-    wordSection(l.summary, state.summary ? "<p>"+esc(state.summary)+"</p>" : "")+
-    wordSection(l.experience, exp)+
-    wordSection(l.education, edu)+
-    wordSection(l.skills, listOf(state.skills))+
-    wordSection(l.languages, listOf(state.langs))+
-    wordSection(l.extra, listOf(state.extra))+
+    '<h1 style="font-size:24pt;margin:0;'+tpl.name+'">'+esc(state.name || l.yourName)+"</h1>"+
+    '<p style="font-size:13.5pt;font-weight:bold;margin:0;'+tpl.title+'">'+esc(state.title || l.yourTitle)+"</p>"+
+    (contact ? '<p style="font-size:10pt;margin:0 0 6pt;'+tpl.contact+'">'+contact+"</p>" : "")+
+    wordSection(l.summary, state.summary ? "<p>"+esc(state.summary)+"</p>" : "", tpl)+
+    wordSection(l.experience, exp, tpl)+
+    wordSection(l.education, edu, tpl)+
+    wordSection(l.skills, listOf(state.skills), tpl)+
+    wordSection(l.languages, listOf(state.langs), tpl)+
+    wordSection(l.extra, listOf(state.extra), tpl)+
     "</body></html>";
 }
 $("dlWord").addEventListener("click", function(){
@@ -988,7 +1012,7 @@ function setDemoLang(lang){
   $("demoAr").className = lang === "ar" ? "on" : "";
   $("demoEn").className = lang === "en" ? "on" : "";
   document.querySelectorAll("[data-demo-tpl]").forEach(function(img){
-    img.src = "demo/" + img.getAttribute("data-demo-tpl") + "-" + lang + ".webp";
+    img.src = "demo/" + img.getAttribute("data-demo-tpl") + "-" + lang + ".webp?v=4";
   });
 }
 $("demoAr").addEventListener("click", function(){ setDemoLang("ar"); });
